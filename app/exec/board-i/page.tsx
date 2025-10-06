@@ -4,10 +4,12 @@ import Footer from "components/Footer";
 import Image from "next/image";
 import Title from "components/Title";
 import ExecTeam from "components/ExecTeam";
+import SocialSidebar from "components/SideComponent";
 
 export default function Page() {
   return (
     <div className="flex flex-col min-h-screen bg-white dark:bg-black">
+      <SocialSidebar />
       <Header />
       <main>
         <Title>Executive Board 2023/2024</Title>

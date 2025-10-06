@@ -5,10 +5,12 @@ import Title from "components/Title";
 import Emblem from "components/Emblem";
 import RocketFigure from "components/RocketFigure";
 import ContributorsList from "components/ContributorsList";
+import SocialSidebar from "components/SideComponent";
 
 export default function Page() {
   return (
     <div className="flex flex-col min-h-screen bg-white dark:bg-black">
+      <SocialSidebar />
       <Header />
       <main>
         <Title>Merill I</Title>

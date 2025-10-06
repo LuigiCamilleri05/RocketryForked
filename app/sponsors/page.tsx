@@ -2,6 +2,7 @@ import Header from "components/Header";
 import Footer from "components/Footer";
 import Title from "components/Title";
 import Image from "next/image";
+import SocialSidebar from "components/SideComponent";
 
 export default function SponsorsPage() {
   const sponsors = [
@@ -13,6 +14,7 @@ export default function SponsorsPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-white dark:bg-black">
+      <SocialSidebar />
       <Header />
       <main className="flex-grow">
         <Title>Sponsors</Title>
@@ -22,7 +24,7 @@ export default function SponsorsPage() {
             We are proud to be supported by our amazing sponsors who make UM Rocketry’s journey possible.
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-10 items-center justify-center">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-10 items-center justify-center pb-12">
             {sponsors.map((sponsor, index) => (
               <a
                 key={index}
