@@ -1,30 +1,20 @@
-"use client"; // Required because we fetch data and render dynamically
+"use client";
 
 import Link from "next/link";
 import Image from "next/image";
 import ThemeSwitch from "./ThemeSwitch";
 import { client } from "../sanity/lib/client";
 import { urlFor } from "../sanity/lib/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-type DropdownItem = {
-  title: string;
-  url: string;
-};
-
-type NavLink = {
-  title: string;
-  url: string;
-  dropdown?: DropdownItem[];
-};
-
-type HeaderData = {
-  logo: any;
-  links: NavLink[];
-};
+type DropdownItem = { title: string; url: string };
+type NavLink = { title: string; url: string; dropdown?: DropdownItem[] };
+type HeaderData = { logo: any; links: NavLink[] };
 
 export default function Header() {
   const [headerData, setHeaderData] = useState<HeaderData | null>(null);
+  const [activeDropdown, setActiveDropdown] = useState<number | null>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const fetchHeader = async () => {
@@ -39,13 +29,40 @@ export default function Header() {
     fetchHeader();
   }, []);
 
-  if (!headerData) return null; // or a loader
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) {
+        clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = null;
+      }
+    };
+  }, []);
 
-  // Helper to decide final URL
+  if (!headerData) return null;
+
   const getFinalUrl = (parentUrl: string, itemUrl: string) => {
-    if (itemUrl.startsWith("http")) return itemUrl; // full external URL
-    if (itemUrl.includes(".")) return `https://${itemUrl}`; // bare domain
-    return `${parentUrl.replace(/\/$/, "")}/${itemUrl.replace(/^\//, "")}`; // internal dropdown
+    if (!itemUrl) return parentUrl || "/";
+    if (itemUrl.startsWith("http")) return itemUrl;
+    if (itemUrl.includes(".")) return `https://${itemUrl}`;
+    return `${(parentUrl || "").replace(/\/$/, "")}/${itemUrl.replace(/^\//, "")}`;
+  };
+
+  const handleEnter = (index: number) => {
+    // Clear any pending close timer and open immediately
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setActiveDropdown(index);
+  };
+
+  const handleLeave = () => {
+    // Start a 1 second timer to close the menu
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = setTimeout(() => {
+      setActiveDropdown(null);
+      closeTimerRef.current = null;
+    }, 500); // <-- keep visible for 500 ms after leaving
   };
 
   return (
@@ -63,13 +80,26 @@ export default function Header() {
         <nav className="flex items-center">
           <ul className="flex space-x-2 mr-2">
             {headerData.links.map((link, index) => (
-              <li key={index} className="relative group">
+              <li
+                key={index}
+                className="relative"
+                onMouseEnter={() => handleEnter(index)}
+                onMouseLeave={handleLeave}
+              >
                 {link.dropdown && link.dropdown.length > 0 ? (
                   <>
                     <span className="cursor-pointer text-sm text-gray-800 dark:text-white px-4 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
                       {link.title}
                     </span>
-                    <ul className="absolute left-0 mt-2 w-48 bg-white dark:bg-gray-800 shadow-lg rounded-md opacity-0 group-hover:opacity-100 invisible group-hover:visible transition-opacity duration-200 z-10">
+
+                    {/* attach same handlers to the dropdown so moving mouse between trigger and menu doesn't close it */}
+                    <ul
+                      onMouseEnter={() => handleEnter(index)}
+                      onMouseLeave={handleLeave}
+                      className={`absolute left-0 mt-2 w-48 bg-white dark:bg-gray-800 shadow-lg rounded-md transition-opacity duration-200 z-10 ${
+                        activeDropdown === index ? "opacity-100 visible" : "opacity-0 invisible"
+                      }`}
+                    >
                       {link.dropdown.map((item, idx) => (
                         <li key={idx}>
                           <Link
@@ -84,9 +114,12 @@ export default function Header() {
                   </>
                 ) : (
                   <Link
-                    href={link.url.startsWith("http") || link.url.includes(".")
-                      ? link.url.startsWith("http") ? link.url : `https://${link.url}`
-                      : link.url
+                    href={
+                      link.url && (link.url.startsWith("http") || link.url.includes("."))
+                        ? link.url.startsWith("http")
+                          ? link.url
+                          : `https://${link.url}`
+                        : link.url || "/"
                     }
                     className="text-sm text-gray-800 dark:text-white px-4 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
                   >
