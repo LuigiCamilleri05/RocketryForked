@@ -8,7 +8,7 @@ export const header = defineType({
     defineField({
       name: "title",
       title: "Header Title",
-      type: "string", // <-- this is the input field you type in Studio
+      type: "string",
     }),
     defineField({
       name: "logo",
@@ -51,7 +51,7 @@ export const header = defineType({
   ],
   preview: {
     select: {
-      title: "title", // <-- use the new string field for the preview
+      title: "title",
       logo: "logo",
     },
     prepare(selection) {

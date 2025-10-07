@@ -4,11 +4,32 @@ export const tab = defineType({
   name: "tab",
   title: "Tab",
   type: "document",
-    fields: [
+  fields: [
     defineField({
       name: "title",
-      title: "Header Title",
+      title: "Title",
       type: "string",
-        }),
-      ],
-    })
+    }),
+    defineField({
+      name: "tabTitle",
+      title: "tabTitle",
+      type: "string",
+    }),
+    defineField({
+      name: "favicon",
+      title: "favicon",
+      type: "image",
+      options: { hotspot: true },
+    }),
+  ],
+  preview: {
+    select: {
+      title: "title",
+    },
+    prepare(selection) {
+      return {
+        title: selection.title || "Tab",
+      };
+    },
+  },
+});

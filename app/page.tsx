@@ -1,5 +1,4 @@
 import Header from "components/Header";
-import Hero from "components/Hero";
 import Footer from "components/Footer";
 import Image from "next/image";
 import SocialSidebar from "components/SideComponent";
@@ -10,10 +9,17 @@ export default function Page() {
       <SocialSidebar />
       <Header />
       <main>
-        <Hero />
+        <section className="flex flex-col items-center justify-center min-h-[40vh] text-center px-4">
+          <h1 className="font-sans text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold uppercase tracking-widest text-gray-900 dark:text-white mb-6">
+            UM Rocketry
+          </h1>
+          <p className="text-xl text-gray-600 dark:text-gray-300 font-light max-w-2xl">
+            Malta&apos;s first and only student rocket team
+          </p>
+        </section>
         <section className="flex justify-center my-12">
           <Image
-            src="/images/rocket_cover.png" // <-- replace with your image path in /public/images/
+            src="/images/rocket_cover.png"
             alt="UM Rocketry Logo"
             width={600}
             height={600}
