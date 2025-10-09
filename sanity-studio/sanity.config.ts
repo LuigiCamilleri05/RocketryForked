@@ -9,9 +9,11 @@ import {defineConfig} from 'sanity'
 import {deskTool} from 'sanity/desk'
 
 // Go to https://www.sanity.io/docs/api-versioning to learn how API versioning works
-import {apiVersion, dataset, projectId} from './sanity/env'
-import {schema} from './sanity/schemaTypes'
-import {structure} from './sanity/structure'
+const projectId = "a7fohfxb"
+const dataset = "production"
+const apiVersion = '2025-10-07'
+import {schema} from './schemaTypes'
+import {structure} from '../sanity/structure'
 
 export default defineConfig({
   basePath: '/studio',
