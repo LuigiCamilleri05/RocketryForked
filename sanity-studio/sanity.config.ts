@@ -16,6 +16,8 @@ import {schema} from './schemaTypes'
 import {structure} from '../sanity/structure'
 
 export default defineConfig({
+  name: 'um-rocketry-studio',
+  title: 'UM Rocketry Website',
   basePath: '/studio',
   projectId,
   dataset,

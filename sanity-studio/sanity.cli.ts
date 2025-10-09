@@ -1,16 +1,11 @@
-/**
-* This configuration file lets you run `$ sanity [command]` in this folder
-* Go to https://www.sanity.io/docs/cli to learn more.
-**/
 import { defineCliConfig } from 'sanity/cli'
 
-const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID
-const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET
-
 export default defineCliConfig({
-     api: { projectId, dataset },
-    deployment: {
-    appId: 'gulnd7n45rvmz5jz5la8erw5',
+  api: { 
+    projectId: 'a7fohfxb', // ← your actual projectId
+    dataset: 'production',  // ← your actual dataset
   },
+  deployment: {
+    appId: 'cq9veya38yniwln8jnjn9rvp'
+    }
 })
-
