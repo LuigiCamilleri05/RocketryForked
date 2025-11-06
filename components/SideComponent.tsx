@@ -17,7 +17,7 @@ export default async function SocialSidebar() {
   const links = sidebar?.links || [];
 
   return (
-    <div className="fixed left-2 top-1/3 flex flex-col space-y-4 z-50">
+    <div className="hidden md:flex fixed left-2 top-1/3 flex-col space-y-4 z-50">
       {links.map((link: any, index: number) => (
         <a
           key={index}
