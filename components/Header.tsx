@@ -4,6 +4,7 @@ import Image from "next/image";
 import ThemeSwitch from "./ThemeSwitch"; // keep this as a client component
 import { client } from "../sanity/lib/client";
 import { urlFor } from "../sanity/lib/image";
+import HeaderClient from "./HeaderClient";
 
 type DropdownItem = { title: string; url: string };
 type NavLink = { title: string; url: string; dropdown?: DropdownItem[] };
@@ -19,66 +20,14 @@ export default async function Header() {
 
   if (!headerData) return null;
 
-  const getFinalUrl = (parentUrl: string, itemUrl: string) => {
-    if (!itemUrl) return parentUrl || "/";
-    if (itemUrl.startsWith("http")) return itemUrl;
-    if (itemUrl.includes(".")) return `https://${itemUrl}`;
-    return `${(parentUrl || "").replace(/\/$/, "")}/${itemUrl.replace(/^\//, "")}`;
-  };
+  // Precompute logo URL on the server and pass as a string to the client component
+  const logoUrl = headerData.logo ? urlFor(headerData.logo).url() : "/logo.png";
 
   return (
     <header className="bg-white dark:bg-black shadow-sm dark:border-b dark:border-gray-800">
-      <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-        <Link href="/">
-          <Image
-            src={urlFor(headerData.logo).url()}
-            alt="UM Rocketry Logo"
-            width={50}
-            height={50}
-          />
-        </Link>
-
-        <nav className="flex items-center">
-          <ul className="flex space-x-2 mr-2">
-            {headerData.links.map((link, index) => (
-              <li key={index} className="relative group">
-                {link.dropdown && link.dropdown.length > 0 ? (
-                  <>
-                    <span className="cursor-pointer text-sm text-gray-800 dark:text-white px-4 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
-                      {link.title}
-                    </span>
-                    <ul className="dropdown absolute left-0 top-full w-48 bg-white dark:bg-gray-800 shadow-lg rounded-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity duration-200 z-10">
-                      {link.dropdown.map((item, idx) => (
-                        <li key={idx}>
-                          <Link
-                            href={getFinalUrl(link.url, item.url)}
-                            className="block px-4 py-2 text-gray-800 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
-                          >
-                            {item.title}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                ) : (
-                  <Link
-                    href={
-                      link.url && (link.url.startsWith("http") || link.url.includes("."))
-                        ? link.url.startsWith("http")
-                          ? link.url
-                          : `https://${link.url}`
-                        : link.url || "/"
-                    }
-                    className="text-sm text-gray-800 dark:text-white px-4 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-                  >
-                    {link.title}
-                  </Link>
-                )}
-              </li>
-            ))}
-          </ul>
-          <ThemeSwitch />
-        </nav>
+      <div className="container mx-auto px-4 py-4">
+        {/* HeaderClient is a client component that handles interactivity (hamburger/menu state) */}
+        <HeaderClient logoUrl={logoUrl} links={headerData.links} />
       </div>
     </header>
   );
