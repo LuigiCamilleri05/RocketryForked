@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import ThemeSwitch from "./ThemeSwitch";
 
 type DropdownItem = { title: string; url: string };
 type NavLink = { title: string; url: string; dropdown?: DropdownItem[] };
@@ -82,8 +81,6 @@ export default function HeaderClient({
               ))}
             </ul>
           </nav>
-
-          <ThemeSwitch />
 
           {/* Mobile hamburger */}
           <button

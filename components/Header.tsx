@@ -1,7 +1,4 @@
 // components/Header.tsx
-import Link from "next/link";
-import Image from "next/image";
-import ThemeSwitch from "./ThemeSwitch"; // keep this as a client component
 import { client } from "../sanity/lib/client";
 import { urlFor } from "../sanity/lib/image";
 import HeaderClient from "./HeaderClient";

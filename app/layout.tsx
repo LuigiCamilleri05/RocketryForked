@@ -1,6 +1,6 @@
 import { client } from "../sanity/lib/client";
 import { urlFor } from "../sanity/lib/image";
-import { ThemeProvider } from "next-themes";
+
 import "styles/globals.css";
 
 export const revalidate = 60; // revalidate every 60s
@@ -27,10 +27,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           rel="stylesheet"
         />
       </head>
-      <body className="bg-white dark:bg-black min-h-screen">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
-          {children}
-        </ThemeProvider>
+      <body className="bg-white min-h-screen">
+        {children}
       </body>
     </html>
   );
