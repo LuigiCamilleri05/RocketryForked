@@ -15,11 +15,15 @@ export default function HeaderClient({
   links: NavLink[];
 }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [openDropdownIndex, setOpenDropdownIndex] = useState<number | null>(null);
 
   useEffect(() => {
     // Close mobile menu when resizing to desktop
     const handleResize = () => {
-      if (window.innerWidth >= 768) setIsOpen(false);
+      if (window.innerWidth >= 768) {
+        setIsOpen(false);
+        setOpenDropdownIndex(null);
+      }
     };
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
@@ -105,40 +109,65 @@ export default function HeaderClient({
       <div id="mobile-menu" className={`${isOpen ? "block" : "hidden"} md:hidden mt-2`}>
         <div className="bg-white dark:bg-gray-900 shadow rounded-md p-2">
           <ul className="space-y-1">
-            {links.map((link, index) => (
-              <li key={index}>
-                {link.dropdown && link.dropdown.length > 0 ? (
-                  <div>
-                    <div className="px-3 py-2 text-gray-800 dark:text-white font-medium">{link.title}</div>
-                    <ul className="pl-4">
-                      {link.dropdown.map((item, idy) => (
-                        <li key={idy}>
-                          <Link
-                            href={getFinalUrl(link.url, item.url)}
-                            className="block px-3 py-2 text-gray-800 dark:text-white rounded-md hover:bg-gray-100 dark:hover:bg-gray-800"
-                          >
-                            {item.title}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : (
-                  <Link
-                    href={
-                      link.url && (link.url.startsWith("http") || link.url.includes("."))
-                        ? link.url.startsWith("http")
-                          ? link.url
-                          : `https://${link.url}`
-                        : link.url || "/"
-                    }
-                    className="block px-3 py-2 text-gray-800 dark:text-white rounded-md hover:bg-gray-100 dark:hover:bg-gray-800"
-                  >
-                    {link.title}
-                  </Link>
-                )}
-              </li>
-            ))}
+            {links.map((link, index) => {
+              const hasDropdown = link.dropdown && link.dropdown.length > 0;
+              const isDropdownOpen = openDropdownIndex === index;
+
+              return (
+                <li key={index}>
+                  {hasDropdown ? (
+                    <>
+                      <button
+                        onClick={() =>
+                          setOpenDropdownIndex(isDropdownOpen ? null : index)
+                        }
+                        className="w-full flex justify-between items-center px-3 py-2 text-gray-800 dark:text-white rounded-md hover:bg-gray-100 dark:hover:bg-gray-800"
+                      >
+                        {link.title}
+                        {/* Static down arrow */}
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="w-4 h-4 ml-1 text-gray-600 dark:text-gray-300"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          strokeWidth={2}
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                      </button>
+                      {isDropdownOpen && (
+                        <ul className="pl-4 mt-1">
+                          {link.dropdown.map((item, idy) => (
+                            <li key={idy}>
+                              <Link
+                                href={getFinalUrl(link.url, item.url)}
+                                className="block px-3 py-2 text-gray-800 dark:text-white rounded-md hover:bg-gray-100 dark:hover:bg-gray-800"
+                              >
+                                {item.title}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </>
+                  ) : (
+                    <Link
+                      href={
+                        link.url && (link.url.startsWith("http") || link.url.includes("."))
+                          ? link.url.startsWith("http")
+                            ? link.url
+                            : `https://${link.url}`
+                          : link.url || "/"
+                      }
+                      className="block px-3 py-2 text-gray-800 dark:text-white rounded-md hover:bg-gray-100 dark:hover:bg-gray-800"
+                    >
+                      {link.title}
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>
