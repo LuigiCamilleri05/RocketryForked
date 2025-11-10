@@ -6,13 +6,13 @@ import SocialSidebar from "components/SideComponent";
 import { client } from "../../sanity/lib/client";
 import { urlFor } from "../../sanity/lib/image";
 
-export default async function SponsorsPage() {
+export default async function PartnersPage() {
   // 🧠 Fetch from Sanity
   const data = await client.fetch(`
-    *[_type == "sponsorsPage"][0]{
+    *[_type == "partnersPage"][0]{
       title,
       description,
-      sponsors[] {
+      partners[] {
         name,
         link,
         logo
@@ -24,7 +24,7 @@ export default async function SponsorsPage() {
   if (!data) {
     return (
       <div className="text-center mt-20 text-gray-500">
-        No sponsors data found.
+        No partners data found.
       </div>
     );
   }
@@ -36,29 +36,29 @@ export default async function SponsorsPage() {
 
       <main className="flex-grow">
         {/* Page title from Sanity */}
-        <Title>{data.title || "Sponsors"}</Title>
+        <Title>{data.title || "Partners"}</Title>
 
         <section className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
           {/* Intro paragraph from Sanity */}
           <p className="text-lg text-gray-600 dark:text-gray-300 font-light max-w-2xl mx-auto mb-12">
             {data.description ||
-              "We are proud to be supported by our amazing sponsors who make UM Rocketry’s journey possible."}
+              "We are proud to be supported by our amazing partners who make UM Rocketry’s journey possible."}
           </p>
 
-          {/* Dynamic sponsors grid */}
+          {/* Dynamic partners grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-10 items-center justify-center pb-12">
-            {data.sponsors?.map((sponsor: any, index: number) => (
+            {data.partners?.map((partner: any, index: number) => (
               <a
                 key={index}
-                href={sponsor.link || "#"}
+                href={partner.link || "#"}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex justify-center items-center"
               >
-                {sponsor.logo && (
+                {partner.logo && (
                   <Image
-                    src={urlFor(sponsor.logo).url()}
-                    alt={sponsor.name}
+                    src={urlFor(partner.logo).url()}
+                    alt={partner.name}
                     width={200}
                     height={100}
                     className="object-contain grayscale hover:grayscale-0 transition duration-300"

@@ -1,16 +1,16 @@
-// sanity/sponsorsPage.ts
+// sanity/partnersPage.ts
 import { defineType, defineField } from "sanity";
 
-export const sponsorsPage = defineType({
-  name: "sponsorsPage",
-  title: "Sponsors Page",
+export const partnersPage = defineType({
+  name: "partnersPage",
+  title: "Partners Page",
   type: "document",
   fields: [
     defineField({
       name: "title",
       title: "Page Title",
       type: "string",
-      initialValue: "Sponsors",
+      initialValue: "Partners",
       validation: (Rule) => Rule.required(),
     }),
     defineField({
@@ -19,33 +19,33 @@ export const sponsorsPage = defineType({
       type: "text",
       rows: 3,
       initialValue:
-        "We are proud to be supported by our amazing sponsors who make UM Rocketry’s journey possible.",
+        "We are proud to be supported by our amazing partners who make UM Rocketry’s journey possible.",
     }),
     defineField({
-      name: "sponsors",
-      title: "Sponsors",
+      name: "partners",
+      title: "Partners",
       type: "array",
       of: [
         {
           type: "object",
-          title: "Sponsor",
+          title: "Partner",
           fields: [
             {
               name: "name",
-              title: "Sponsor Name",
+              title: "Partner Name",
               type: "string",
               validation: (Rule) => Rule.required(),
             },
             {
               name: "logo",
-              title: "Sponsor Logo",
+              title: "Partner Logo",
               type: "image",
               options: { hotspot: true },
               validation: (Rule) => Rule.required(),
             },
             {
               name: "link",
-              title: "Sponsor Link",
+              title: "Partner Link",
               type: "url",
             },
           ],
@@ -59,7 +59,7 @@ export const sponsorsPage = defineType({
   preview: {
     select: {
       title: "title",
-      media: "sponsors.0.logo",
+      media: "partners.0.logo",
     },
   },
 });
