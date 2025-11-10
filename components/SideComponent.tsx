@@ -32,7 +32,7 @@ export default async function SocialSidebar() {
             alt={link.alt}
             width={32}
             height={32}
-            className="dark:invert transition-colors duration-200"
+            className="transition-colors duration-200"
           />
         </a>
       ))}
