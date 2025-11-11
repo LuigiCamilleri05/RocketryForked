@@ -2,7 +2,6 @@ import Header from "components/Header";
 import Footer from "components/Footer";
 import Title from "components/Title";
 import Image from "next/image";
-import SocialSidebar from "components/SideComponent";
 import { client } from "../../sanity/lib/client";
 import { urlFor } from "../../sanity/lib/image";
 
@@ -31,7 +30,6 @@ export default async function PartnersPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-white dark:bg-black">
-      <SocialSidebar />
       <Header />
 
       <main className="flex-grow">

@@ -3,7 +3,6 @@ import Header from "components/Header";
 import Section from "components/Section";
 import Footer from "components/Footer";
 import Title from "components/Title";
-import SocialSidebar from "components/SideComponent";
 import { client } from "../../../sanity/lib/client";
 import { urlFor } from "../../../sanity/lib/image";
 import Image from "next/image";
@@ -30,7 +29,6 @@ export default async function Page() {
 
   return (
     <div className="flex flex-col min-h-screen bg-white dark:bg-black">
-      <SocialSidebar />
       <Header />
       <main>
         <Title>{data.title || "Projects"}</Title>
