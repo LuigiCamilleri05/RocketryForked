@@ -26,8 +26,10 @@ export default async function Page() {
     return <div className="text-center mt-20 text-gray-500">No project data found.</div>;
   }
 
+
   return (
     <div className="flex flex-col min-h-screen bg-white dark:bg-black">
+      
       <Header />
       <main>
         <Title>{data.title || "Projects"}</Title>
