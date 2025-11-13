@@ -12,7 +12,6 @@ export default async function Page() {
   const data = await client.fetch(`
     *[_type == "project1"][0]{
       title,
-      emblem,
       sectionTitle,
       description,
       rocketFigure,
@@ -33,41 +32,34 @@ export default async function Page() {
       <main>
         <Title>{data.title || "Projects"}</Title>
 
-        {data.emblem && (
-          <div className="flex justify-center mt-6">
-            <Image
-              src={urlFor(data.emblem).url()}
-              alt={`${data.title} emblem`}
-              width={300}
-              height={300}
-              className="rounded-lg"
-            />
-          </div>
-        )}
-
         <Section>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-gray-900 dark:text-white mb-4">
-            {data.sectionTitle || "About the Project"}
-          </h2>
-        </Section>
+          <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            {/* Rocket figure on one side */}
+            <div className="flex justify-center">
+              {data.rocketFigure ? (
+                <Image
+                  src={urlFor(data.rocketFigure).url()}
+                  alt={`${data.title} rocket figure`}
+                  width={800}
+                  height={800}
+                  className="rounded-lg shadow-lg object-contain"
+                />
+              ) : (
+                <div className="w-64 h-64 bg-gray-100 rounded-lg flex items-center justify-center text-gray-500">No image</div>
+              )}
+            </div>
 
-        <Section>
-          <div className="prose dark:prose-invert max-w-none text-xl font-light">
-            <PortableText value={data.description} />
+            {/* About and description on the other side */}
+            <div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-gray-900 dark:text-white mb-4">
+                {data.sectionTitle || "About the Project"}
+              </h2>
+              <div className="prose dark:prose-invert max-w-none text-xl font-light">
+                <PortableText value={data.description} />
+              </div>
+            </div>
           </div>
         </Section>
-
-        {data.rocketFigure && (
-          <div className="flex justify-center my-12">
-            <Image
-              src={urlFor(data.rocketFigure).url()}
-              alt={`${data.title} rocket figure`}
-              width={800}
-              height={800}
-              className="rounded-lg shadow-lg"
-            />
-          </div>
-        )}
 
         {data.contributors?.length > 0 && (
           <>
