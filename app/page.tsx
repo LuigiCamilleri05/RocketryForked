@@ -1,7 +1,6 @@
 import Header from "components/Header";
 import Footer from "components/Footer";
 import Image from "next/image";
-import SocialSidebar from "components/SideComponent";
 import Section from "components/Section";
 import Title from "components/Title";
 import { PortableText } from "@portabletext/react";
@@ -33,7 +32,6 @@ export default async function Page() {
 
   return (
     <div className="flex flex-col min-h-screen bg-white dark:bg-black">
-      <SocialSidebar />
       <Header />
 
       <main className="mt-0">
