@@ -2,7 +2,6 @@ import { client } from "../../sanity/lib/client";
 import Header from "components/Header";
 import Footer from "components/Footer";
 import Title from "components/Title";
-import SocialSidebar from "components/SideComponent";
 import ContactForm from "components/ContactForm"; // client component
 
 export default async function Page() {
@@ -23,7 +22,6 @@ export default async function Page() {
 
   return (
     <div className="flex flex-col min-h-screen bg-white dark:bg-black">
-      <SocialSidebar />
       <Header />
       <main className="pb-16">
         <Title>{data?.title || "Contact Us"}</Title>
