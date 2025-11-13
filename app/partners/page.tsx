@@ -43,28 +43,48 @@ export default async function PartnersPage() {
               "We are proud to be supported by our amazing partners who make UM Rocketry’s journey possible."}
           </p>
 
-          {/* Dynamic partners grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-10 items-center justify-center pb-12">
-            {data.partners?.map((partner: any, index: number) => (
-              <a
-                key={index}
-                href={partner.link || "#"}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex justify-center items-center"
-              >
-                {partner.logo && (
-                  <Image
-                    src={urlFor(partner.logo).url()}
-                    alt={partner.name}
-                    width={200}
-                    height={100}
-                    className="object-contain grayscale hover:grayscale-0 transition duration-300"
-                  />
-                )}
-              </a>
-            ))}
-          </div>
+            {/* Year groups (current + future). */}
+            {/* Define the groups you want to display. 23/24 shows existing partners; future years show placeholders until you add data. */}
+            <div>
+              {[
+                { key: "23/24", showGrid: true },
+                { key: "24/25", showGrid: true },
+                { key: "25/26", showGrid: true },
+              ].map((group) => (
+                <section key={group.key} className="mb-12">
+                  <div className="max-w-md mx-auto mb-6 text-center">
+                    <h3 className="text-xl font-semibold">{group.key}</h3>
+                    <hr className="my-4 border-gray-200" />
+                  </div>
+
+                  {group.showGrid ? (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-10 items-center justify-center pb-12">
+                      {data.partners?.map((partner: any, index: number) => (
+                        <a
+                          key={index}
+                          href={partner.link || "#"}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex justify-center items-center"
+                        >
+                          {partner.logo && (
+                            <Image
+                              src={urlFor(partner.logo).url()}
+                              alt={partner.name}
+                              width={200}
+                              height={100}
+                              className="object-contain grayscale hover:grayscale-0 transition duration-300"
+                            />
+                          )}
+                        </a>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="text-gray-500 text-center">No partners added for {group.key} yet.</div>
+                  )}
+                </section>
+              ))}
+            </div>
         </section>
       </main>
 
