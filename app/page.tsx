@@ -19,8 +19,7 @@ export default async function Page() {
   const about = await client.fetch(`
     *[_type == "about"][0]{
       title,
-      section1Title,
-      section1Content,
+      sectionContent,
       section2Title,
       section2Content
     }
@@ -61,32 +60,42 @@ export default async function Page() {
           </section>
         )}
 
-        {/* About section merged into home page */}
+        {/* About section merged into home page as two-column layout */}
         <section id="about" className="relative z-10">
-          <div className="max-w-4xl mx-auto px-4 py-16">
-            <Title>{about?.title || "About Us"}</Title>
+          <div className="max-w-6xl mx-auto px-4 py-16">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+                <div className="hidden md:flex w-full h-full md:h-auto rounded-lg overflow-hidden items-center justify-center">
+                  <div className="relative w-full h-64 md:h-[60vh]">
+                    <Image
+                      src={logoUrl}
+                      alt="UM Rocketry logo"
+                      fill
+                      className="object-contain"
+                      priority
+                    />
+                  </div>
+                </div>
 
-            <Section>
-              <h2 className="text-3xl font-semibold text-gray-900 dark:text-white mb-4">
-                {about?.section1Title}
-              </h2>
-            </Section>
-            <Section>
-              <div className="text-gray-800 dark:text-gray-200 text-base">
-                <PortableText value={about?.section1Content} />
-              </div>
-            </Section>
+                <div className="flex flex-col justify-center">
+                  <Title>{about?.title || "About Us"}</Title>
 
-            <Section>
-              <h2 className="text-3xl font-semibold text-gray-900 dark:text-white mb-4">
-                {about?.section2Title}
-              </h2>
-            </Section>
-            <Section>
-              <div className="text-gray-800 dark:text-gray-200 text-base">
-                <PortableText value={about?.section2Content} />
-              </div>
-            </Section>
+                  <div className="text-center max-w-3xl mx-auto space-y-6">
+                    <div>
+                      <div className="text-gray-800 dark:text-gray-200 text-base">
+                        <PortableText value={about?.sectionContent} />
+                      </div>
+                    </div>
+                    <div>
+                      <h2 className="text-3xl font-semibold text-gray-900 dark:text-white mb-4">
+                        {about?.section2Title}
+                      </h2>
+                      <div className="text-gray-800 dark:text-gray-200 text-base">
+                        <PortableText value={about?.section2Content} />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+            </div>
           </div>
         </section>
       </main>

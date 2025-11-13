@@ -11,12 +11,7 @@ export const about = defineType({
       type: "string",
     }),
     defineField({
-      name: "section1Title",
-      title: "First Section Title",
-      type: "string",
-    }),
-    defineField({
-      name: "section1Content",
+      name: "sectionContent",
       title: "First Section Content",
       type: "array",
       of: [{ type: "block" }],
