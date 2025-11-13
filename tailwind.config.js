@@ -6,6 +6,8 @@ module.exports = {
     extend: {
       fontFamily: {
         sans: [
+          "Stack Sans Headline",
+          // fallback to Inter Tight if Stack isn't available locally
           "Inter Tight",
           "ui-sans-serif",
           "system-ui",

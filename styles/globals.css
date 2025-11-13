@@ -1,3 +1,19 @@
+/* Try to use a locally-installed 'Stack Sans Headline' font first. If you want
+	to serve the font from Google Fonts or a static file, add an @import or
+	@font-face src here. */
+@font-face {
+  font-family: 'Stack Sans Headline';
+  /* Prefer local installation; if not available, browser will fall back */
+  src: local('Stack Sans Headline'), local('StackSansHeadline');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Optional: you can import the font from Google Fonts by uncommenting and
+	adjusting the following line to the correct Google Fonts family URL:
+	@import url('https://fonts.googleapis.com/css2?family=Stack+Sans+Headline&display=swap'); */

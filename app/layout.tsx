@@ -27,7 +27,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           rel="stylesheet"
         />
       </head>
-      <body className="bg-white min-h-screen">
+      <body className="font-sans bg-white min-h-screen">
         {children}
       </body>
     </html>
