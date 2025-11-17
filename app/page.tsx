@@ -82,7 +82,7 @@ export default async function Page() {
 
                   <div className="text-center max-w-3xl mx-auto space-y-6">
                     <div>
-                      <div className="text-gray-800 dark:text-gray-200 text-base">
+                      <div className="text-gray-800 dark:text-gray-200 text-base text-justify">
                         <PortableText value={about?.sectionContent} />
                       </div>
                     </div>
@@ -90,7 +90,7 @@ export default async function Page() {
                       <h2 className="text-3xl font-semibold text-gray-900 dark:text-white mb-4">
                         {about?.section2Title}
                       </h2>
-                      <div className="text-gray-800 dark:text-gray-200 text-base">
+                      <div className="text-gray-800 dark:text-gray-200 text-base text-justify">
                         <PortableText value={about?.section2Content} />
                       </div>
                     </div>
