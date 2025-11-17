@@ -13,7 +13,7 @@ export default function Page() {
           <div className="mb-10 text-center">
             <h1 className="text-4xl font-bold text-gray-900 mb-4">Structure</h1>
             <p className="text-lg text-gray-700 max-w-3xl mx-auto">
-              The Structure team is responsible for the airframe, load paths and mechanical
+              The Structures team is responsible for the airframe, load paths and mechanical
               integration of components. We design lightweight, stiff structures for flight.
             </p>
           </div>
@@ -23,7 +23,7 @@ export default function Page() {
               <Title>Airframe & Integration</Title>
               <Section>
                 <p className="text-gray-800 leading-relaxed">
-                  Structure engineers select materials, run stress analyses and ensure
+                  Structures engineers select materials, run stress analyses and ensure
                   manufacturability. We work closely with propulsion and avionics to
                   integrate systems safely and efficiently.
                 </p>
@@ -33,9 +33,9 @@ export default function Page() {
             <div className="w-full h-64 md:h-auto bg-gray-200">
               <div
                 role="img"
-                aria-label="Structure sample"
+                aria-label="Structures sample"
                 className="w-full h-full bg-center bg-cover"
-                style={{ backgroundImage: `url('https://source.unsplash.com/random/1200x900(structure,composite,rocket)')` }}
+                style={{ backgroundImage: `url('https://source.unsplash.com/random/1200x900(structures,composite,rocket)')` }}
               />
             </div>
           </section>
