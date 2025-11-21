@@ -23,6 +23,28 @@ export const homePage = defineType({
       type: "image",
       options: { hotspot: true },
     }),
+    defineField({
+      name: "aboutTitle",
+      title: "About Title",
+      type: "string",
+    }),
+    defineField({
+      name: "sectionContent",
+      title: "First Section Content",
+      type: "array",
+      of: [{ type: "block" }],
+    }),
+    defineField({
+      name: "section2Title",
+      title: "Second Section Title",
+      type: "string",
+    }),
+    defineField({
+      name: "section2Content",
+      title: "Second Section Content",
+      type: "array",
+      of: [{ type: "block" }],
+    }),
   ],
   preview: {
     select: {

@@ -12,13 +12,8 @@ export default async function Page() {
     *[_type == "homePage"][0]{
       title,
       subtitle,
-      heroImage
-    }
-  `);
-
-  const about = await client.fetch(`
-    *[_type == "about"][0]{
-      title,
+      heroImage,
+      aboutTitle,
       sectionContent,
       section2Title,
       section2Content
@@ -78,20 +73,20 @@ export default async function Page() {
                 </div>
 
                 <div className="flex flex-col justify-center">
-                  <Title>{about?.title || "About Us"}</Title>
+                  <Title>{data?.aboutTitle || "About Us"}</Title>
 
                   <div className="text-center max-w-3xl mx-auto space-y-6">
                     <div>
                       <div className="text-gray-800 dark:text-gray-200 text-base text-justify">
-                        <PortableText value={about?.sectionContent} />
+                        <PortableText value={data?.sectionContent} />
                       </div>
                     </div>
                     <div>
                       <h2 className="text-3xl font-semibold text-gray-900 dark:text-white mb-4">
-                        {about?.section2Title}
+                        {data?.section2Title}
                       </h2>
                       <div className="text-gray-800 dark:text-gray-200 text-base text-justify">
-                        <PortableText value={about?.section2Content} />
+                        <PortableText value={data?.section2Content} />
                       </div>
                     </div>
                   </div>

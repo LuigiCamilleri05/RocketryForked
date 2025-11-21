@@ -3,7 +3,6 @@ import { header } from './header'
 import { tab } from './tab'
 import { socialSidebar } from './socialSidebar'
 import { homePage } from './homepage'
-import { about } from './about'
 import { execBoard1 } from './execBoard1'
 import { execBoard2 } from './execBoard2'
 import { project1 } from './project1'
@@ -26,7 +25,6 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     tab,
     socialSidebar,
     homePage,
-    about,
     execBoard1,
     execBoard2,
     execBoard3,
