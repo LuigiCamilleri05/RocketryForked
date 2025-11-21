@@ -7,7 +7,7 @@ import { client } from "../../../sanity/lib/client";
 
 export default async function Page() {
 	const type = 'avionics';
-	const data: any = await client.fetch(`*[_type == $type][0]{title,introText,content}`, { type });
+	const data: any = await client.fetch(`*[_type == $type][0]{title,introText,contentTitle,content}`, { type });
 
 	const title = data?.title || 'Avionics';
 	const intro = data?.introText ||
@@ -26,7 +26,7 @@ export default async function Page() {
 
 					<section className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
 						<div className="flex flex-col justify-center p-6 bg-white">
-							<Title>Flight Electronics</Title>
+							<Title>{data?.contentTitle || 'Flight Electronics'}</Title>
 							<Section>
 								{data?.content ? (
 									<PortableText value={data.content} />

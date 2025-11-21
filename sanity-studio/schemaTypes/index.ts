@@ -10,7 +10,6 @@ import { project1 } from './project1'
 import { project2 } from './project2'
 import { contactPage } from './contactPage'
 import { partnersPage } from './partnersPage'
-import { aerodynamics } from './aerodynamics'
 import { avionics } from './avionics'
 import { marketing } from './marketing'
 import { payload } from './payload'
@@ -33,7 +32,6 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     project2,
     contactPage,
     partnersPage,
-    aerodynamics,
     avionics,
     marketing,
     payload,
