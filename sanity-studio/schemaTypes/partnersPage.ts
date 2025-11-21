@@ -13,6 +13,7 @@ export const partnersPage = defineType({
       initialValue: "Partners",
       validation: (Rule) => Rule.required(),
     }),
+
     defineField({
       name: "description",
       title: "Intro Paragraph",
@@ -21,45 +22,71 @@ export const partnersPage = defineType({
       initialValue:
         "We are proud to be supported by our amazing partners who make UM Rocketry’s journey possible.",
     }),
+
+    // ⭐ YEAR GROUPS ARRAY
     defineField({
-      name: "partners",
-      title: "Partners",
+      name: "yearGroups",
+      title: "Partner Year Groups",
       type: "array",
       of: [
         {
           type: "object",
-          title: "Partner",
+          title: "Year Group",
           fields: [
-            {
-              name: "name",
-              title: "Partner Name",
+            defineField({
+              name: "year",
+              title: "Year (e.g., 24/25)",
               type: "string",
               validation: (Rule) => Rule.required(),
-            },
-            {
-              name: "logo",
-              title: "Partner Logo",
-              type: "image",
-              options: { hotspot: true },
-              validation: (Rule) => Rule.required(),
-            },
-            {
-              name: "link",
-              title: "Partner Link",
-              type: "url",
-            },
+            }),
+
+            defineField({
+              name: "partners",
+              title: "Partners for This Year",
+              type: "array",
+              of: [
+                {
+                  type: "object",
+                  title: "Partner",
+                  fields: [
+                    defineField({
+                      name: "name",
+                      title: "Partner Name",
+                      type: "string",
+                      validation: (Rule) => Rule.required(),
+                    }),
+                    defineField({
+                      name: "logo",
+                      title: "Partner Logo",
+                      type: "image",
+                      options: { hotspot: true },
+                      validation: (Rule) => Rule.required(),
+                    }),
+                    defineField({
+                      name: "link",
+                      title: "Partner Link",
+                      type: "url",
+                    }),
+                  ],
+                  preview: {
+                    select: { title: "name", media: "logo" },
+                  },
+                },
+              ],
+            }),
           ],
           preview: {
-            select: { title: "name", media: "logo" },
+            select: { title: "year" },
           },
         },
       ],
     }),
   ],
+
   preview: {
     select: {
       title: "title",
-      media: "partners.0.logo",
+      media: "yearGroups.0.partners.0.logo",
     },
   },
 });
