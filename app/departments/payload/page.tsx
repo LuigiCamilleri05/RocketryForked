@@ -2,8 +2,17 @@ import Header from "components/Header";
 import Footer from "components/Footer";
 import Section from "components/Section";
 import Title from "components/Title";
+import { PortableText } from "@portabletext/react";
+import { client } from "../../../sanity/lib/client";
 
-export default function Page() {
+export default async function Page() {
+  const type = 'payload';
+  const data: any = await client.fetch(`*[_type == $type][0]{title,introText,contentTitle,content}`, { type });
+
+  const title = data?.title || 'Payload';
+  const intro = data?.introText ||
+    'The Payload team defines and integrates scientific and technological payloads carried by our rockets. We collaborate with researchers to ensure payloads are flight-ready and data is reliably captured.';
+
   return (
     <div className="flex flex-col min-h-screen bg-white">
       <Header />
@@ -11,23 +20,22 @@ export default function Page() {
       <main className="flex-1">
         <div className="max-w-6xl mx-auto px-4 py-12">
           <div className="mb-10 text-center">
-            <h1 className="text-4xl font-bold text-gray-900 mb-4">Payload</h1>
-            <p className="text-lg text-gray-700 max-w-3xl mx-auto">
-              The Payload team defines and integrates scientific and technological payloads
-              carried by our rockets. We collaborate with researchers to ensure payloads
-              are flight-ready and data is reliably captured.
-            </p>
+            <h1 className="text-4xl font-bold text-gray-900 mb-4">{title}</h1>
+            <p className="text-lg text-gray-700 max-w-3xl mx-auto">{intro}</p>
           </div>
 
           <section className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
             <div className="flex flex-col justify-center p-6 bg-white">
-              <Title>Payload Integration</Title>
+              <Title>{data?.contentTitle || 'Payload Integration'}</Title>
               <Section>
-                <p className="text-gray-800 leading-relaxed">
-                  From sensor selection to mounting and telemetry integration, Payload ensures
-                  experiments are safe, powered and communicating during flight. We focus on
-                  robustness and data fidelity.
-                </p>
+                {data?.content ? (
+                  <PortableText value={data.content} />
+                ) : (
+                  <p className="text-gray-800 leading-relaxed">
+                    From sensor selection to mounting and telemetry integration, Payload ensures experiments are
+                    safe, powered and communicating during flight. We focus on robustness and data fidelity.
+                  </p>
+                )}
               </Section>
             </div>
 

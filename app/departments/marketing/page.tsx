@@ -2,8 +2,17 @@ import Header from "components/Header";
 import Footer from "components/Footer";
 import Section from "components/Section";
 import Title from "components/Title";
+import { PortableText } from "@portabletext/react";
+import { client } from "../../../sanity/lib/client";
 
-export default function Page() {
+export default async function Page() {
+  const type = 'marketing';
+  const data: any = await client.fetch(`*[_type == $type][0]{title,introText,contentTitle,content}`, { type });
+
+  const title = data?.title || 'Marketing';
+  const intro = data?.introText ||
+    'The Marketing team communicates our mission, recruits members and shares our achievements with the public. We handle social media, events and outreach.';
+
   return (
     <div className="flex flex-col min-h-screen bg-white">
       <Header />
@@ -11,22 +20,22 @@ export default function Page() {
       <main className="flex-1">
         <div className="max-w-6xl mx-auto px-4 py-12">
           <div className="mb-10 text-center">
-            <h1 className="text-4xl font-bold text-gray-900 mb-4">Marketing</h1>
-            <p className="text-lg text-gray-700 max-w-3xl mx-auto">
-              The Marketing team communicates our mission, recruits members and shares our
-              achievements with the public. We handle social media, events and outreach.
-            </p>
+            <h1 className="text-4xl font-bold text-gray-900 mb-4">{title}</h1>
+            <p className="text-lg text-gray-700 max-w-3xl mx-auto">{intro}</p>
           </div>
 
           <section className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
             <div className="flex flex-col justify-center p-6 bg-white">
-              <Title>Outreach & Communications</Title>
+              <Title>{data?.contentTitle || 'Outreach & Communications'}</Title>
               <Section>
-                <p className="text-gray-800 leading-relaxed">
-                  We craft messages, produce visuals and manage campaigns to raise awareness
-                  about our work. From event planning to content creation, Marketing ensures
-                  our story reaches the right people.
-                </p>
+                {data?.content ? (
+                  <PortableText value={data.content} />
+                ) : (
+                  <p className="text-gray-800 leading-relaxed">
+                    We craft messages, produce visuals and manage campaigns to raise awareness about our work.
+                    From event planning to content creation, Marketing ensures our story reaches the right people.
+                  </p>
+                )}
               </Section>
             </div>
 
