@@ -30,17 +30,12 @@ const ExecCard: React.FC<ExecCardProps> = ({ image, name, role }) => (
 
 export default async function Page() {
   const data = await client.fetch(`
-  *[_type == "execBoard1"][0]{
+  *[_type == "execBoard2"][0]{
     title,
     description,
     mainImage,
     teamSectionTitle,
     teamSectionSubtitle,
-    team[]{
-      name,
-      role,
-      image
-    }
   }
 `);
 
@@ -110,17 +105,6 @@ export default async function Page() {
                   </div>
                 </div>
 
-                {/* Members grid (rest of the team) */}
-                <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                  {data?.team?.map((member: any, index: number) => (
-                    <ExecCard
-                      key={index}
-                      image={member.image ? urlFor(member.image).url() : "/placeholder.jpg"}
-                      name={member.name}
-                      role={member.role}
-                    />
-                  ))}
-                </div>
 
                 {/* Featured bottom lead */}
                 <div className="mt-12">
@@ -136,17 +120,6 @@ export default async function Page() {
                   </div>
                 </div>
 
-                 {/* Members grid (rest of the team) */}
-                <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                  {data?.team?.map((member: any, index: number) => (
-                    <ExecCard
-                      key={index}
-                      image={member.image ? urlFor(member.image).url() : "/placeholder.jpg"}
-                      name={member.name}
-                      role={member.role}
-                    />
-                  ))}
-                </div>
 
                 {/* Additional featured leads 2..7 */}
                 <div className="mt-12">
@@ -162,17 +135,6 @@ export default async function Page() {
                   </div>
                 </div>
 
-                   {/* Members grid (rest of the team) */}
-                <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                  {data?.team?.map((member: any, index: number) => (
-                    <ExecCard
-                      key={index}
-                      image={member.image ? urlFor(member.image).url() : "/placeholder.jpg"}
-                      name={member.name}
-                      role={member.role}
-                    />
-                  ))}
-                </div>
 
                 <div className="mt-12">
                   <div className="flex flex-col md:flex-row items-center justify-center gap-6">
@@ -187,17 +149,6 @@ export default async function Page() {
                   </div>
                 </div>
                   
-                   {/* Members grid (rest of the team) */}
-                <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                  {data?.team?.map((member: any, index: number) => (
-                    <ExecCard
-                      key={index}
-                      image={member.image ? urlFor(member.image).url() : "/placeholder.jpg"}
-                      name={member.name}
-                      role={member.role}
-                    />
-                  ))}
-                </div>
 
                 <div className="mt-12">
                   <div className="flex flex-col md:flex-row items-center justify-center gap-6">
@@ -212,17 +163,6 @@ export default async function Page() {
                   </div>
                 </div>
 
-                   {/* Members grid (rest of the team) */}
-                <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                  {data?.team?.map((member: any, index: number) => (
-                    <ExecCard
-                      key={index}
-                      image={member.image ? urlFor(member.image).url() : "/placeholder.jpg"}
-                      name={member.name}
-                      role={member.role}
-                    />
-                  ))}
-                </div>
 
                 <div className="mt-12">
                   <div className="flex flex-col md:flex-row items-center justify-center gap-6">
@@ -235,18 +175,6 @@ export default async function Page() {
                       <div className="mt-3 font-semibold text-gray-900 dark:text-white">{lead5.name}</div>
                     </div>
                   </div>
-                </div>
-                  
-                   {/* Members grid (rest of the team) */}
-                <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                  {data?.team?.map((member: any, index: number) => (
-                    <ExecCard
-                      key={index}
-                      image={member.image ? urlFor(member.image).url() : "/placeholder.jpg"}
-                      name={member.name}
-                      role={member.role}
-                    />
-                  ))}
                 </div>
 
                 <div className="mt-12">
@@ -262,18 +190,6 @@ export default async function Page() {
                   </div>
                 </div>
 
-                   {/* Members grid (rest of the team) */}
-                <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                  {data?.team?.map((member: any, index: number) => (
-                    <ExecCard
-                      key={index}
-                      image={member.image ? urlFor(member.image).url() : "/placeholder.jpg"}
-                      name={member.name}
-                      role={member.role}
-                    />
-                  ))}
-                </div>
-
                 <div className="mt-12">
                   <div className="flex flex-col md:flex-row items-center justify-center gap-6">
                     <div className="w-36 h-36 rounded-full overflow-hidden border-4 border-gray-100 dark:border-gray-800 shadow">
@@ -285,18 +201,6 @@ export default async function Page() {
                       <div className="mt-3 font-semibold text-gray-900 dark:text-white">{lead7.name}</div>
                     </div>
                   </div>
-                </div>
-
-                 {/* Members grid (rest of the team) */}
-                <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                  {data?.team?.map((member: any, index: number) => (
-                    <ExecCard
-                      key={index}
-                      image={member.image ? urlFor(member.image).url() : "/placeholder.jpg"}
-                      name={member.name}
-                      role={member.role}
-                    />
-                  ))}
                 </div>
               </>
             );
