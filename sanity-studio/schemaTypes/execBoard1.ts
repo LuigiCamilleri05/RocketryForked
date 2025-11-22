@@ -19,61 +19,11 @@ export const execBoard1 = defineType({
       options: { hotspot: true },
     }),
     defineField({
-      name: "description",
-      title: "Intro Description",
-      type: "text",
-      rows: 3,
-    }),
-    defineField({
-      name: "teamSectionTitle",
-      title: "Team Section Title",
-      type: "string",
-      initialValue: "Executive Team",
-    }),
-    defineField({
-      name: "teamSectionSubtitle",
-      title: "Team Section Subtitle",
+      name: "teamSection",
+      title: "Team Section",
       type: "text",
       rows: 2,
-      initialValue: "Meet the amazing people driving our team forward.",
-    }),
-    defineField({
-      name: "team",
-      title: "Executive Team",
-      type: "array",
-      of: [
-        {
-          type: "object",
-          title: "Team Member",
-          fields: [
-            {
-              name: "name",
-              title: "Name",
-              type: "string",
-              validation: (Rule) => Rule.required(),
-            },
-            {
-              name: "role",
-              title: "Role",
-              type: "string",
-              validation: (Rule) => Rule.required(),
-            },
-            {
-              name: "image",
-              title: "Image",
-              type: "image",
-              options: { hotspot: true },
-            },
-          ],
-          preview: {
-            select: {
-              title: "name",
-              subtitle: "role",
-              media: "image",
-            },
-          },
-        },
-      ],
+      initialValue: "These were the amazing people who started it all.",
     }),
   ],
   preview: {
