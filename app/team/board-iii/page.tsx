@@ -6,28 +6,6 @@ import Title from "components/Title";
 import { client } from "../../../sanity/lib/client";
 import { urlFor } from "../../../sanity/lib/image";
 
-interface ExecCardProps {
-  image: string;
-  name: string;
-  role: string;
-}
-
-const ExecCard: React.FC<ExecCardProps> = ({ image, name, role }) => (
-  <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center">
-    <div className="w-32 h-32 mx-auto mb-4">
-      <Image
-        src={image}
-        alt={name}
-        width={128}
-        height={128}
-        className="rounded-full object-cover"
-      />
-    </div>
-    <h3 className="text-xl font-semibold mb-2 text-gray-800 dark:text-white">{name}</h3>
-    <p className="text-gray-600 dark:text-gray-300 font-light">{role}</p>
-  </div>
-);
-
 export default async function Page() {
   const data = await client.fetch(`
   *[_type == "execBoard3"][0]{
@@ -74,28 +52,59 @@ export default async function Page() {
             const renderLeads = (leads && leads.length) ? leads : [];
 
             return (
-              <div className="space-y-10 mt-10">
-                {renderLeads.map((lead: any, idx: number) => (
-                  <div key={idx} className="flex flex-col items-center md:items-start bg-white dark:bg-gray-800 p-6 rounded-lg shadow-sm">
-                    <div className="flex flex-col md:flex-row items-center md:items-start gap-6 w-full">
-                      <div className="w-36 h-36 rounded-full overflow-hidden border-4 border-gray-100 dark:border-gray-800 shadow flex-shrink-0">
-                        <Image
-                          src={lead.image ? (lead.image.asset ? urlFor(lead.image).url() : lead.image) : "/placeholder.jpg"}
-                          alt={lead.name}
-                          width={144}
-                          height={144}
-                          className="object-cover"
-                        />
-                      </div>
-                      <div className="max-w-3xl text-center md:text-left">
-                        <div className="text-lg italic text-gray-700 dark:text-gray-200">“{lead.quote}”</div>
-                        <div className="mt-3 font-semibold text-gray-900 dark:text-white">{lead.name}</div>
-                        {lead.role && <div className="text-sm text-gray-600 dark:text-gray-300">{lead.role}</div>}
-                      </div>
+              <>
+                {/* Mobile: horizontal snap row */}
+                <div className="md:hidden mt-6">
+                  <div className="overflow-x-auto -mx-4 px-4 py-2">
+                    <div className="flex gap-6 snap-x snap-mandatory">
+                      {renderLeads.map((lead: any, i: number) => (
+                        <div
+                          key={i}
+                          className="snap-center flex-shrink-0 w-72 bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center"
+                          tabIndex={0}
+                          aria-label={`$lead ${lead.name}`}
+                        >
+                          <div className="w-28 h-28 rounded-full overflow-hidden mx-auto mb-3">
+                            <Image
+                              src={lead.image ? (lead.image.asset ? urlFor(lead.image).url() : lead.image) : "/placeholder.jpg"}
+                              alt={lead.name}
+                              width={112}
+                              height={112}
+                              className="object-cover"
+                            />
+                          </div>
+                          <div className="font-semibold text-gray-900 dark:text-white">{lead.name}</div>
+                          {lead.role && <div className="text-sm text-gray-600 dark:text-gray-300 mt-1">{lead.role}</div>}
+                        </div>
+                      ))}
                     </div>
                   </div>
-                ))}
-              </div>
+                </div>
+
+                {/* Desktop / md+: centered list */}
+                <div className="hidden md:flex flex-col items-center space-y-6 md:space-y-10 mt-10 w-full">
+                  {renderLeads.map((lead: any, idx: number) => (
+                    <div key={idx} className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-sm max-w-4xl w-full mx-auto">
+                      <div className="flex flex-col md:flex-row items-center md:items-center gap-6 w-full">
+                        <div className="w-28 h-28 md:w-36 md:h-36 rounded-full overflow-hidden border-4 border-gray-100 dark:border-gray-800 shadow flex-shrink-0">
+                          <Image
+                            src={lead.image ? (lead.image.asset ? urlFor(lead.image).url() : lead.image) : "/placeholder.jpg"}
+                            alt={lead.name}
+                            width={144}
+                            height={144}
+                            className="object-cover w-full h-full"
+                          />
+                        </div>
+                        <div className="max-w-3xl text-center md:text-left">
+                          {lead.quote && <div className="text-base md:text-lg italic text-gray-700 dark:text-gray-200">“{lead.quote}”</div>}
+                          <div className="mt-3 font-semibold text-lg md:text-xl text-gray-900 dark:text-white">{lead.name}</div>
+                          {lead.role && <div className="text-sm text-gray-600 dark:text-gray-300">{lead.role}</div>}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </>
             );
           })()}
         </section>

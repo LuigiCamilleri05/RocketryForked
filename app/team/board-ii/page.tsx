@@ -122,22 +122,6 @@ export default async function Page() {
                     </div>
                   ))}
                 </div>
-
-                {/* Team members grid (single section) */}
-                {data?.team && (
-                  <div className="mt-12">
-                    <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                      {data.team.map((member: any, index: number) => (
-                        <ExecCard
-                          key={index}
-                          image={member.image ? urlFor(member.image).url() : "/placeholder.jpg"}
-                          name={member.name}
-                          role={member.role}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                )}
               </>
             );
           })()}
