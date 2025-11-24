@@ -38,39 +38,21 @@ export const execBoard3 = defineType({
       initialValue: "Meet the amazing people driving our team forward.",
     }),
     defineField({
-      name: "team",
-      title: "Executive Team",
+      name: "leads",
+      title: "Featured Leads",
       type: "array",
       of: [
         {
           type: "object",
-          title: "Team Member",
+          title: "Lead",
           fields: [
-            {
-              name: "name",
-              title: "Name",
-              type: "string",
-              validation: (Rule) => Rule.required(),
-            },
-            {
-              name: "role",
-              title: "Role",
-              type: "string",
-              validation: (Rule) => Rule.required(),
-            },
-            {
-              name: "image",
-              title: "Image",
-              type: "image",
-              options: { hotspot: true },
-            },
+            { name: "name", title: "Name", type: "string" },
+            { name: "role", title: "Role", type: "string" },
+            { name: "image", title: "Image", type: "image", options: { hotspot: true } },
+            { name: "quote", title: "Quote", type: "text", rows: 3 },
           ],
           preview: {
-            select: {
-              title: "name",
-              subtitle: "role",
-              media: "image",
-            },
+            select: { title: "name", media: "image" },
           },
         },
       ],
