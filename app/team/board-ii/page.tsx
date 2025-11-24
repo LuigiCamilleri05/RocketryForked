@@ -70,12 +70,41 @@ export default async function Page() {
 
           {(() => {
             const leads = (data?.leads && data.leads.length) ? data.leads : [];
-
             if (!leads.length) return null;
 
             return (
-              <div className="mt-10">
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+              <>
+                {/* Mobile: horizontal snap row */}
+                <div className="md:hidden mt-6">
+                  <div className="overflow-x-auto -mx-4 px-4 py-2">
+                    <div className="flex gap-6 snap-x snap-mandatory">
+                      {leads.map((lead: any, i: number) => (
+                        <div
+                          key={i}
+                          className="snap-center flex-shrink-0 w-72 bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center"
+                          tabIndex={0}
+                          aria-label={`${lead.dept} lead ${lead.name}`}
+                        >
+                          <div className="w-28 h-28 rounded-full overflow-hidden mx-auto mb-3">
+                            <Image
+                              src={lead.image ? (lead.image.asset ? urlFor(lead.image).url() : lead.image) : "/placeholder.jpg"}
+                              alt={lead.name}
+                              width={112}
+                              height={112}
+                              className="object-cover"
+                            />
+                          </div>
+                          <div className="text-sm text-gray-500 dark:text-gray-300 mb-1">{lead.dept} Lead</div>
+                          <div className="font-semibold text-gray-900 dark:text-white">{lead.name}</div>
+                          {lead.role && <div className="text-sm text-gray-600 dark:text-gray-300 mt-1">{lead.role}</div>}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Desktop: grid layout */}
+                <div className="hidden md:grid mt-10 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
                   {leads.map((lead: any, i: number) => (
                     <div key={i} className="flex flex-col items-center text-center bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
                       <div className="w-28 h-28 rounded-full overflow-hidden border-4 border-gray-100 dark:border-gray-800 shadow mb-4">
@@ -87,31 +116,32 @@ export default async function Page() {
                           className="object-cover"
                         />
                       </div>
-          
+                      <div className="text-sm text-gray-500 dark:text-gray-300 mb-1">{lead.dept} Lead</div>
                       <div className="font-semibold text-gray-900 dark:text-white">{lead.name}</div>
                       {lead.role && <div className="text-sm text-gray-600 dark:text-gray-300 mt-1">{lead.role}</div>}
                     </div>
                   ))}
                 </div>
-              </div>
+
+                {/* Team members grid (single section) */}
+                {data?.team && (
+                  <div className="mt-12">
+                    <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                      {data.team.map((member: any, index: number) => (
+                        <ExecCard
+                          key={index}
+                          image={member.image ? urlFor(member.image).url() : "/placeholder.jpg"}
+                          name={member.name}
+                          role={member.role}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </>
             );
           })()}
 
-          {/* Team members grid (single section) */}
-          {data?.team && (
-            <div className="mt-12">
-              <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                {data.team.map((member: any, index: number) => (
-                  <ExecCard
-                    key={index}
-                    image={member.image ? urlFor(member.image).url() : "/placeholder.jpg"}
-                    name={member.name}
-                    role={member.role}
-                  />
-                ))}
-              </div>
-            </div>
-          )}
         </section>
       </main>
       <Footer />
