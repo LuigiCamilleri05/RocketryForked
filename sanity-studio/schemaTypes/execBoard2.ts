@@ -46,7 +46,6 @@ export const execBoard2 = defineType({
           type: "object",
           title: "Lead",
           fields: [
-            { name: "dept", title: "Department", type: "string" },
             { name: "name", title: "Name", type: "string" },
             { name: "role", title: "Role", type: "string" },
             { name: "image", title: "Image", type: "image", options: { hotspot: true } },
