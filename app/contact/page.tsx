@@ -4,8 +4,6 @@ import Footer from "components/Footer";
 import Title from "components/Title";
 import ContactForm from "components/ContactForm"; // client component
 
-
-
 export default async function Page() {
   const data = await client.fetch(`
     *[_type == "contactPage"][0]{
@@ -15,12 +13,12 @@ export default async function Page() {
   `).catch(() => ({}));
 
   const title = data?.title || "Contact Us";
-  const introText = data?.introText || "Have a question or want to get involved? Send us a message and we'll get back to you shortly.";
+  const introText = data?.introText || "";
 
   const formFields = [
-    { label: "Name", name: "from_name", type: "text", required: true, placeholder: "Your full name" },
-    { label: "Email", name: "from_email", type: "email", required: true, placeholder: "you@example.com" },
-    { label: "Message", name: "message", type: "textarea", required: true, placeholder: "Write your message..." },
+    { label: "Name", name: "from_name", type: "text", required: true},
+    { label: "Email", name: "from_email", type: "email", required: true},
+    { label: "Message", name: "message", type: "textarea", required: true},
   ];
 
   const buttonText = "Send Message";
