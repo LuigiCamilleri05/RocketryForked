@@ -1,17 +1,49 @@
 'use client'; // Client component for interactivity
 
-import { useState } from "react";
+import { useState, useRef } from "react";
+import emailjs from "@emailjs/browser";
 
 export default function ContactForm({ formFields, buttonText }: { formFields: any[], buttonText?: string }) {
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<null | "idle" | "sending" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const formRef = useRef<HTMLFormElement | null>(null);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    setStatus("sending");
+    setErrorMessage(null);
+
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "";
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "";
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "";
+
+    if (!serviceId || !templateId || !publicKey) {
+      setErrorMessage("Email service not configured. Set NEXT_PUBLIC_EMAILJS_* env vars.");
+      setStatus("error");
+      return;
+    }
+
+    try {
+      if (!formRef.current) throw new Error("Form reference is missing");
+
+      // set timestamp for the template (hidden input named "time")
+      const timeInput = formRef.current.querySelector('input[name="time"]') as HTMLInputElement | null;
+      if (timeInput) timeInput.value = new Date().toLocaleString();
+
+      await emailjs.sendForm(serviceId, templateId, formRef.current, publicKey);
+      setStatus("success");
+      // Optionally reset the form
+      formRef.current.reset();
+    } catch (err: any) {
+      console.error("EmailJS error:", err);
+      setErrorMessage(err?.text || err?.message || "Failed to send message");
+      setStatus("error");
+    }
   };
 
   return (
     <form
+      ref={formRef}
       className="w-full max-w-xl bg-gray-50 dark:bg-gray-900 p-8 rounded-2xl shadow-md mx-auto"
       onSubmit={handleSubmit}
     >
@@ -46,17 +78,23 @@ export default function ContactForm({ formFields, buttonText }: { formFields: an
         </div>
       ))}
 
+      {/* hidden timestamp for the EmailJS template */}
+      <input type="hidden" name="time" />
+
       <button
         type="submit"
-        className="w-full py-2 px-4 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md transition-colors"
+        disabled={status === "sending"}
+        className={`w-full py-2 px-4 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md transition-colors ${status === "sending" ? "opacity-60 cursor-not-allowed" : ""}`}
       >
-        {buttonText || "Send"}
+        {status === "sending" ? "Sending..." : (buttonText || "Send")}
       </button>
 
-      {submitted && (
-        <p className="text-green-600 dark:text-green-400 mt-4 text-center">
-          Form submitted!
-        </p>
+      {status === "success" && (
+        <p className="text-green-600 dark:text-green-400 mt-4 text-center">Message sent — thank you!</p>
+      )}
+
+      {status === "error" && (
+        <p className="text-red-600 dark:text-red-400 mt-4 text-center">{errorMessage || "Failed to send message."}</p>
       )}
     </form>
   );
