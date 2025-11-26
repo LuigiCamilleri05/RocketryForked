@@ -46,7 +46,7 @@ export default async function PartnersPage() {
           {/* 🔥 Loop through Year Groups dynamically */}
           <div>
             {data.yearGroups?.map((group: any, idx: number) => (
-              <section key={idx} className="mb-12">
+              <section key={idx} className="mb-3 md:mb-12">
                 <div className="max-w-md mx-auto mb-6 text-center">
                   <h3 className="text-xl font-semibold">{group.year}</h3>
                   <hr className="my-4 border-gray-200" />
@@ -54,7 +54,7 @@ export default async function PartnersPage() {
 
                 {group.partners?.length > 0 ? (
                   <div
-                    className="flex overflow-x-auto snap-x snap-mandatory -mx-4 px-4 sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 items-center justify-start pb-6 sm:pb-12"
+                    className="flex overflow-x-auto snap-x snap-mandatory -mx-4 px-4 sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 items-center justify-start pb-4 sm:pb-12"
                     style={{ scrollbarGutter: 'stable' as any }}
                   >
                     {group.partners.map((partner: any, index: number) => (
