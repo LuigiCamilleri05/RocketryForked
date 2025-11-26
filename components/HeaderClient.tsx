@@ -39,7 +39,7 @@ export default function HeaderClient({
   return (
     <>
       <div className="flex justify-between items-center">
-        <Link href="/" className="flex items-center">
+        <Link href="/" className="flex items-center ml-4 sm:ml-6 md:ml-8 lg:ml-12">
           <Image src={logoUrl} alt="UM Rocketry Logo" width={50} height={50} />
         </Link>
 
