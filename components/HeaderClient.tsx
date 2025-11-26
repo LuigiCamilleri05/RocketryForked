@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { usePathname } from 'next/navigation';
 import Link from "next/link";
 import Image from "next/image";
 
@@ -16,6 +17,7 @@ export default function HeaderClient({
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [openDropdownIndex, setOpenDropdownIndex] = useState<number | null>(null);
+  const pathname = usePathname() || "/";
 
   useEffect(() => {
     // Close mobile menu when resizing to desktop
@@ -36,6 +38,13 @@ export default function HeaderClient({
     return `${(parentUrl || "").replace(/\/$/, "")}/${itemUrl.replace(/^\//, "")}`;
   };
 
+  const normalize = (u?: string) => {
+    if (!u) return "/";
+    if (u.startsWith("http")) return u;
+    if (u.includes(".")) return u.startsWith("https://") || u.startsWith("http://") ? u : `https://${u}`;
+    return u.startsWith("/") ? u : `/${u.replace(/^\//, "")}`;
+  };
+
   return (
     <>
       <div className="flex justify-between items-center">
@@ -47,42 +56,52 @@ export default function HeaderClient({
           {/* Desktop nav */}
           <nav className="hidden md:flex items-center">
             <ul className="flex space-x-2 mr-2">
-              {links.map((link, index) => (
-                <li key={index} className="relative group">
-                  {link.dropdown && link.dropdown.length > 0 ? (
-                    <>
-                      <span className="cursor-pointer text-sm text-gray-800 dark:text-white px-4 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+              {links
+                .filter((link) => {
+                  const final = normalize(link.url || "/");
+                  return final !== pathname; // hide top-level link pointing to current page
+                })
+                .map((link, index) => (
+                  <li key={index} className="relative group">
+                    {link.dropdown && link.dropdown.length > 0 ? (
+                      <>
+                        <span className="cursor-pointer text-sm text-gray-800 dark:text-white px-4 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                          {link.title}
+                        </span>
+                        <ul className="dropdown absolute left-0 top-full w-48 bg-white dark:bg-gray-800 shadow-lg rounded-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity duration-200 z-10">
+                          {link.dropdown
+                            .filter((item) => {
+                              const finalItem = normalize(getFinalUrl(link.url, item.url));
+                              return finalItem !== pathname; // hide dropdown item if it matches current page
+                            })
+                            .map((item, idx) => (
+                              <li key={idx}>
+                                <Link
+                                  href={getFinalUrl(link.url, item.url)}
+                                  className="block px-4 py-2 text-gray-800 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                                >
+                                  {item.title}
+                                </Link>
+                              </li>
+                            ))}
+                        </ul>
+                      </>
+                    ) : (
+                      <Link
+                        href={
+                          link.url && (link.url.startsWith("http") || link.url.includes("."))
+                            ? link.url.startsWith("http")
+                              ? link.url
+                              : `https://${link.url}`
+                            : link.url || "/"
+                        }
+                        className="text-sm text-gray-800 dark:text-white px-4 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                      >
                         {link.title}
-                      </span>
-                      <ul className="dropdown absolute left-0 top-full w-48 bg-white dark:bg-gray-800 shadow-lg rounded-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity duration-200 z-10">
-                        {link.dropdown.map((item, idx) => (
-                          <li key={idx}>
-                            <Link
-                              href={getFinalUrl(link.url, item.url)}
-                              className="block px-4 py-2 text-gray-800 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
-                            >
-                              {item.title}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  ) : (
-                    <Link
-                      href={
-                        link.url && (link.url.startsWith("http") || link.url.includes("."))
-                          ? link.url.startsWith("http")
-                            ? link.url
-                            : `https://${link.url}`
-                          : link.url || "/"
-                      }
-                      className="text-sm text-gray-800 dark:text-white px-4 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-                    >
-                      {link.title}
-                    </Link>
-                  )}
-                </li>
-              ))}
+                      </Link>
+                    )}
+                  </li>
+                ))}
             </ul>
           </nav>
 
@@ -112,6 +131,10 @@ export default function HeaderClient({
             {links.map((link, index) => {
               const hasDropdown = link.dropdown && link.dropdown.length > 0;
               const isDropdownOpen = openDropdownIndex === index;
+              const final = normalize(link.url || "/");
+
+              // Hide the top-level link on mobile if it points to the current page
+              if (final === pathname) return null;
 
               return (
                 <li key={index}>
@@ -138,16 +161,18 @@ export default function HeaderClient({
                       </button>
                       {isDropdownOpen && (
                         <ul className="pl-4 mt-1">
-                          {link.dropdown.map((item, idy) => (
-                            <li key={idy}>
-                              <Link
-                                href={getFinalUrl(link.url, item.url)}
-                                className="block px-3 py-2 text-gray-800 dark:text-white rounded-md hover:bg-gray-100 dark:hover:bg-gray-800"
-                              >
-                                {item.title}
-                              </Link>
-                            </li>
-                          ))}
+                          {link.dropdown
+                            .filter((item) => normalize(getFinalUrl(link.url, item.url)) !== pathname)
+                            .map((item, idy) => (
+                              <li key={idy}>
+                                <Link
+                                  href={getFinalUrl(link.url, item.url)}
+                                  className="block px-3 py-2 text-gray-800 dark:text-white rounded-md hover:bg-gray-100 dark:hover:bg-gray-800"
+                                >
+                                  {item.title}
+                                </Link>
+                              </li>
+                            ))}
                         </ul>
                       )}
                     </>
