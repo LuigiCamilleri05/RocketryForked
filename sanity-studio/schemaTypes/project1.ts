@@ -36,29 +36,7 @@ export const project1 = defineType({
       type: "image",
       options: { hotspot: true },
     }),
-    defineField({
-      name: "contributorsTitle",
-      title: "Contributors Section Title",
-      type: "string",
-      initialValue: "Contributors",
-    }),
-    defineField({
-      name: "contributors",
-      title: "Contributors",
-      type: "array",
-      of: [
-        {
-          type: "object",
-          title: "Contributor",
-          fields: [
-            { name: "name", title: "Name", type: "string" },
-          ],
-          preview: {
-            select: { title: "name"},
-          },
-        },
-      ],
-    }),
+
   ],
   preview: {
     select: {

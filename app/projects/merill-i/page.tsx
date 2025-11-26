@@ -14,11 +14,7 @@ export default async function Page() {
       title,
       sectionTitle,
       description,
-      rocketFigure,
-      contributorsTitle,
-      contributors[]{
-        name
-      }
+      rocketFigure
     }
   `);
 
@@ -50,33 +46,17 @@ export default async function Page() {
             </div>
 
             {/* About and description on the other side */}
-            <div className="text-center md:text-left">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-gray-900 dark:text-white mb-4">
+            <div className="text-left">
+              <h2 className="text-center md:text-left text-2xl sm:text-3xl lg:text-5xl text-gray-900 dark:text-white mb-4">
                 {data.sectionTitle || "About the Project"}
               </h2>
-              <div className="prose dark:prose-invert max-w-none text-sm sm:text-sm md:text-sm font-light space-y-1">
+              <div className="prose dark:prose-invert max-w-none text-xs sm:text-xs md:text-sm lg:text-lg font-light space-y-1">
                 <PortableText value={data.description} />
               </div>
             </div>
           </div>
         </Section>
 
-        {data.contributors?.length > 0 && (
-          <>
-            <Section>
-              <h3 className="text-2xl font-semibold mb-4 text-gray-900 dark:text-white">
-                {data.contributorsTitle || "Contributors"}
-              </h3>
-            </Section>
-            <Section>
-              <ul className="flex flex-wrap justify-center gap-x-6 text-gray-700 dark:text-gray-300 text-lg">
-                {data.contributors?.map((person: any, index: number) => (
-                  <li key={index}>{person.name}</li>
-                )) || null}
-              </ul>
-            </Section>
-          </>
-        )}
       </main>
       <Footer />
     </div>
