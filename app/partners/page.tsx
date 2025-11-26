@@ -37,8 +37,8 @@ export default async function PartnersPage() {
       <main className="flex-grow">
         <Title>{data.title || "Partners"}</Title>
 
-        <section className="container mx-auto lg:px-8 text-center">
-          <p className="text-lg text-gray-600 dark:text-gray-300 font-light max-w-2xl mx-auto">
+        <section className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <p className="text-lg text-gray-600 dark:text-gray-300 font-light max-w-2xl mx-auto mb-12">
             {data.description ||
               "We are proud to be supported by our amazing partners who make UM Rocketry’s journey possible."}
           </p>
@@ -46,15 +46,15 @@ export default async function PartnersPage() {
           {/* 🔥 Loop through Year Groups dynamically */}
           <div>
             {data.yearGroups?.map((group: any, idx: number) => (
-              <section key={idx} className="lg: mb-12">
-                <div className="max-w-md mx-auto text-center">
+              <section key={idx} className="mb-3 md:mb-12">
+                <div className="max-w-md mx-auto mb-6 text-center">
                   <h3 className="text-xl font-semibold">{group.year}</h3>
-                  <hr className=" border-gray-200" />
+                  <hr className="my-4 border-gray-200" />
                 </div>
 
                 {group.partners?.length > 0 ? (
                   <div
-                    className="flex sm:gap-10 gap 4 overflow-x-auto snap-x snap-mandatory sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 items-center justify-start"
+                    className="flex sm:gap-10 gap 4 overflow-x-auto snap-x snap-mandatory sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 items-center justify-start pb-4 sm:pb-12"
                     style={{ scrollbarGutter: 'stable' as any }}
                   >
                     {group.partners.map((partner: any, index: number) => (
