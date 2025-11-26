@@ -56,7 +56,7 @@ export default async function Page() {
               <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-gray-900 dark:text-white mb-4">
                 {data.sectionTitle || "About the Project"}
               </h2>
-              <div className="prose dark:prose-invert max-w-none text-xl font-light">
+              <div className="prose dark:prose-invert max-w-none text-xl font-light space-y-1">
                 <PortableText value={data.description} />
               </div>
             </div>
