@@ -53,14 +53,18 @@ export default async function PartnersPage() {
                 </div>
 
                 {group.partners?.length > 0 ? (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-10 items-center justify-center pb-12">
+                  <div
+                    className="flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 sm:gap-10 items-center justify-start pb-6 sm:pb-12"
+                    style={{ scrollbarGutter: 'stable' as any }}
+                  >
                     {group.partners.map((partner: any, index: number) => (
                       <a
                         key={index}
                         href={partner.link || "#"}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex justify-center items-center"
+                        className="snap-start flex-shrink-0 w-48 flex justify-center items-center"
+                        aria-label={partner.name}
                       >
                         {partner.logo && (
                           <div className="w-48 h-28 relative bg-white/0 dark:bg-black/0 flex items-center justify-center p-2">
