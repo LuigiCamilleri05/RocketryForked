@@ -10,6 +10,32 @@ export default function ContactForm({ formFields, buttonText }: { formFields: an
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!formRef.current) return;
+
+    // Honeypot spam check (hidden field)
+    const hpInput = formRef.current.querySelector('input[name="homepage"]') as HTMLInputElement | null;
+    if (hpInput && hpInput.value.trim() !== "") {
+      setErrorMessage("Spam detected.");
+      setStatus("error");
+      return;
+    }
+
+    // Use built-in HTML5 validation first
+    if (!formRef.current.checkValidity()) {
+      formRef.current.reportValidity();
+      return;
+    }
+
+    // Basic email format check for the from_email field
+    const emailInput = formRef.current.querySelector('input[name="from_email"]') as HTMLInputElement | null;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (emailInput && !emailRegex.test(emailInput.value)) {
+      setErrorMessage("Please enter a valid email address.");
+      setStatus("error");
+      emailInput.focus();
+      return;
+    }
+
     setStatus("sending");
     setErrorMessage(null);
 
@@ -41,6 +67,12 @@ export default function ContactForm({ formFields, buttonText }: { formFields: an
     }
   };
 
+  // Clear errors on user input
+  const handleInput = () => {
+    if (status === "error") setStatus("idle");
+    setErrorMessage(null);
+  };
+
   return (
     <form
       ref={formRef}
@@ -63,6 +95,8 @@ export default function ContactForm({ formFields, buttonText }: { formFields: an
               rows={5}
               placeholder={field.placeholder || ""}
               required={field.required}
+              maxLength={field.maxLength || 2000}
+              onInput={handleInput}
               className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-300"
             />
           ) : (
@@ -72,11 +106,19 @@ export default function ContactForm({ formFields, buttonText }: { formFields: an
               type={field.type || "text"}
               placeholder={field.placeholder || ""}
               required={field.required}
+              maxLength={field.maxLength || (field.name === 'from_email' ? 254 : 255)}
+              onInput={handleInput}
               className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-300"
             />
           )}
         </div>
       ))}
+
+      {/* honeypot field - visually hidden but present for bots */}
+      <div style={{ position: "absolute", left: "-9999px" }} aria-hidden>
+        <label htmlFor="homepage">Leave this field blank</label>
+        <input id="homepage" name="homepage" type="text" autoComplete="off" tabIndex={-1} />
+      </div>
 
       {/* hidden timestamp for the EmailJS template */}
       <input type="hidden" name="time" />
