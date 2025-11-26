@@ -31,10 +31,10 @@ export default async function PartnersPage() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-white dark:bg-black">
+    <div className="flex flex-col md:min-h-screen bg-white dark:bg-black">
       <Header />
 
-      <main className="flex-grow">
+      <main className="md:flex-grow">
         <Title>{data.title || "Partners"}</Title>
 
         <section className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
