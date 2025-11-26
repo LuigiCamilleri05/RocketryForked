@@ -1,7 +1,7 @@
 import Header from "components/Header";
 import Footer from "components/Footer";
 import Section from "components/Section";
-import Title from "components/Title";
+import TitleDepartment from "components/TitleDepartment";
 import { PortableText } from "@portabletext/react";
 import { client } from "../../../sanity/lib/client";
 
@@ -25,8 +25,8 @@ export default async function Page() {
           </div>
 
           <section className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-            <div className="flex flex-col justify-center p-6 bg-white">
-              <Title>{data?.contentTitle || 'Payload Integration'}</Title>
+            <div className="order-2 md:order-1 flex flex-col justify-center p-6 bg-white">
+              <TitleDepartment>{data?.contentTitle || 'Payload Integration'}</TitleDepartment>
               <Section>
                 {data?.content ? (
                   <PortableText value={data.content} />
@@ -39,7 +39,7 @@ export default async function Page() {
               </Section>
             </div>
 
-            <div className="w-full h-64 md:h-auto bg-gray-200">
+            <div className="order-1 md:order-2 w-full h-64 md:h-auto bg-gray-200">
               <div
                 role="img"
                 aria-label="Payload sample"
