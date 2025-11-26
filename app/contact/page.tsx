@@ -27,10 +27,14 @@ export default async function Page() {
     <div className="flex flex-col min-h-screen bg-white dark:bg-black">
       <Header />
       <main className="pb-16">
-        <Title>{title}</Title>
+        <section className="text-center my-16 mx-4 sm:mx-8 md:mx-8 lg:mx-12">
+          <h1 className="font-sans text-3xl tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl dark:text-white mb-6">
+            {title}
+          </h1>
+        </section>
 
         {introText && (
-          <p className="text-center text-gray-600 dark:text-gray-300 mb-8 px-4">
+          <p className="text-center text-slate-700 dark:text-gray-300 mb-8 px-4">
             {introText}
           </p>
         )}

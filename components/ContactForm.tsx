@@ -76,7 +76,7 @@ export default function ContactForm({ formFields, buttonText }: { formFields: an
   return (
     <form
       ref={formRef}
-      className="sm: max-w-md md:max-w-2xl lg:max-w-4xl bg-gray-100 dark:bg-gray-900 p-8 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 mx-auto"
+      className="sm:max-w-md md:max-w-2xl lg:max-w-4xl bg-gray-200 dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 mx-auto"
       onSubmit={handleSubmit}
     >
       {formFields?.map((field: any, i: number) => (
@@ -97,7 +97,7 @@ export default function ContactForm({ formFields, buttonText }: { formFields: an
               required={field.required}
               maxLength={field.maxLength || 2000}
               onInput={handleInput}
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-300"
+              className="w-full px-4 py-2 border border-gray-200 rounded-md bg-white text-gray-900 focus:outline-none focus:ring-4 focus:ring-slate-900/10 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-200 dark:focus:ring-slate-900/20"
             />
           ) : (
             <input
@@ -108,7 +108,7 @@ export default function ContactForm({ formFields, buttonText }: { formFields: an
               required={field.required}
               maxLength={field.maxLength || (field.name === 'from_email' ? 254 : 255)}
               onInput={handleInput}
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-300"
+              className="w-full px-4 py-2 border border-gray-200 rounded-md bg-white text-gray-900 focus:outline-none focus:ring-4 focus:ring-slate-900/10 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-200 dark:focus:ring-slate-900/20"
             />
           )}
         </div>
@@ -126,7 +126,7 @@ export default function ContactForm({ formFields, buttonText }: { formFields: an
       <button
         type="submit"
         disabled={status === "sending"}
-        className={`w-full py-2 px-4 bg-gray-800 hover:bg-gray-900 text-white font-medium rounded-md transition-colors focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 ${status === "sending" ? "opacity-60 cursor-not-allowed" : ""}`}
+        className={`w-full py-3 px-4 bg-slate-900 hover:bg-slate-800 text-white font-medium rounded-md transition-colors focus:outline-none focus:ring-4 focus:ring-slate-900/30 ${status === "sending" ? "opacity-60 cursor-not-allowed" : ""}`}
       >
         {status === "sending" ? "Sending..." : (buttonText || "Send")}
       </button>
