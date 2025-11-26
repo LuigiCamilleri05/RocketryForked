@@ -63,13 +63,15 @@ export default async function PartnersPage() {
                         className="flex justify-center items-center"
                       >
                         {partner.logo && (
-                          <Image
-                            src={urlFor(partner.logo).url()}
-                            alt={partner.name}
-                            width={200}
-                            height={100}
-                            className="object-contain grayscale hover:grayscale-0 transition duration-300"
-                          />
+                          <div className="w-48 h-28 relative bg-white/0 dark:bg-black/0 flex items-center justify-center p-2">
+                            <Image
+                              src={urlFor(partner.logo).url()}
+                              alt={partner.name}
+                              fill
+                              sizes="(max-width: 640px) 12rem, 12rem"
+                              className="object-contain grayscale hover:grayscale-0 transition duration-300"
+                            />
+                          </div>
                         )}
                       </a>
                     ))}
