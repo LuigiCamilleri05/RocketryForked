@@ -51,7 +51,7 @@ export const execBoard2 = defineType({
             { name: "image", title: "Image", type: "image", options: { hotspot: true } },
           ],
           preview: {
-            select: { title: "name", subtitle: "dept", media: "image" },
+            select: { title: "name", media: "image" },
           },
         },
       ],

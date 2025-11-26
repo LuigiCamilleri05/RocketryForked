@@ -36,7 +36,7 @@ export default async function Page() {
     mainImage,
     teamSectionTitle,
     teamSectionSubtitle,
-    leads[]{ dept, name, role, image }
+    leads[]{ name, role, image }
   }
 `);
 
@@ -83,7 +83,7 @@ export default async function Page() {
                           key={i}
                           className="snap-center flex-shrink-0 w-72 bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-center"
                           tabIndex={0}
-                          aria-label={`${lead.dept} lead ${lead.name}`}
+                          aria-label={`${lead.name}`}
                         >
                           <div className="w-28 h-28 rounded-full overflow-hidden mx-auto mb-3">
                             <Image
@@ -94,7 +94,6 @@ export default async function Page() {
                               className="object-cover"
                             />
                           </div>
-                          <div className="text-sm text-gray-500 dark:text-gray-300 mb-1">{lead.dept} Lead</div>
                           <div className="font-semibold text-gray-900 dark:text-white">{lead.name}</div>
                           {lead.role && <div className="text-sm text-gray-600 dark:text-gray-300 mt-1">{lead.role}</div>}
                         </div>
@@ -116,7 +115,6 @@ export default async function Page() {
                           className="object-cover"
                         />
                       </div>
-                      <div className="text-sm text-gray-500 dark:text-gray-300 mb-1">{lead.dept} Lead</div>
                       <div className="font-semibold text-gray-900 dark:text-white">{lead.name}</div>
                       {lead.role && <div className="text-sm text-gray-600 dark:text-gray-300 mt-1">{lead.role}</div>}
                     </div>
