@@ -6,7 +6,7 @@ interface TitleProps {
 
 const Title: React.FC<TitleProps> = ({ children }) => {
   return (
-    <section className="text-center my-16 mx-4 sm:mx-8 md:mx-8 lg:mx-12">
+    <section className="text-center mt-16 mx-4 sm:mx-8 md:mx-8 lg:mx-12">
       <h1 className="font-sans text-3xl tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl dark:text-white mb-6">
         {children}
       </h1>

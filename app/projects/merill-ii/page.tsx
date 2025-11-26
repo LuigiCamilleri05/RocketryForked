@@ -39,24 +39,25 @@ export default async function Page() {
             {/* Rocket figure on one side */}
             <div className="flex justify-center">
               {data.rocketFigure ? (
-                <Image
-                  src={urlFor(data.rocketFigure).url()}
-                  alt={`${data.title} rocket figure`}
-                  width={800}
-                  height={800}
-                  className="rounded-lg shadow-lg object-contain"
-                />
+                <div className="relative w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-lg overflow-hidden">
+                  <Image
+                    src={urlFor(data.rocketFigure).url()}
+                    alt={`${data.title} rocket figure`}
+                    fill
+                    className="object-contain"
+                  />
+                </div>
               ) : (
-                <div className="w-64 h-64 bg-gray-100 rounded-lg flex items-center justify-center text-gray-500">No image</div>
+                <div className="w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 flex items-center justify-center text-gray-500">No image</div>
               )}
             </div>
 
             {/* About and description on the other side */}
-            <div>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-gray-900 dark:text-white mb-4">
+            <div className="text-center md:text-left">
+              <h2 className=" text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-gray-900 dark:text-white mb-4">
                 {data.sectionTitle || "About the Project"}
               </h2>
-              <div className="prose dark:prose-invert max-w-none text-xl font-light space-y-1">
+              <div className="prose dark:prose-invert max-w-none text-sm sm:text-sm md:text-sm font-light space-y-1">
                 <PortableText value={data.description} />
               </div>
             </div>
