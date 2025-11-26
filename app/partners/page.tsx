@@ -9,7 +9,7 @@ export default async function PartnersPage() {
   // Fetch data from Sanity
   const data = await client.fetch(`
     *[_type == "partnersPage"][0]{
-      title,
+      title, 
       description,
       yearGroups[] {
         year,
