@@ -54,7 +54,7 @@ export default async function PartnersPage() {
 
                 {group.partners?.length > 0 ? (
                   <div
-                    className="flex overflow-x-auto snap-x snap-mandatory -mx-4 px-4 sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 items-center justify-start pb-4 sm:pb-12"
+                    className="flex overflow-x-auto snap-x snap-mandatory sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 items-center justify-start pb-4 sm:pb-12"
                     style={{ scrollbarGutter: 'stable' as any }}
                   >
                     {group.partners.map((partner: any, index: number) => (
