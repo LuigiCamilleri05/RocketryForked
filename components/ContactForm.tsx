@@ -76,7 +76,7 @@ export default function ContactForm({ formFields, buttonText }: { formFields: an
   return (
     <form
       ref={formRef}
-      className="sm:max-w-md md:max-w-2xl lg:max-w-4xl bg-gray-200 dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 mx-auto"
+        className="mx-4 sm:mx-auto max-w-[calc(100%-2rem)] sm:max-w-md md:max-w-2xl lg:max-w-4xl bg-gray-200 dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700"
       onSubmit={handleSubmit}
     >
       {formFields?.map((field: any, i: number) => (
