@@ -31,7 +31,7 @@ export default async function Page() {
 
       <main className="mt-0">
         {data?.heroImage && (
-          <section className="relative w-full h-[80vh] flex items-center justify-center text-center overflow-hidden">
+          <section className="relative w-full h-[170vh] flex items-center justify-center text-center overflow-hidden">
             {/* Hero image */}
             <Image
               src={urlFor(data.heroImage).url()}
