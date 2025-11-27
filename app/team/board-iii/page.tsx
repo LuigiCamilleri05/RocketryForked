@@ -96,7 +96,7 @@ export default async function Page() {
                           />
                         </div>
                         <div className="max-w-3xl text-center md:text-left">
-                          {lead.quote && <div className="text-base md:text-lg italic text-gray-700 dark:text-gray-200">“{lead.quote}”</div>}
+                          {lead.quote && <div className="text-base md:text-lg italic text-gray-700 dark:text-gray-200">{lead.quote}</div>}
                           <div className="mt-3 font-semibold text-lg md:text-xl text-gray-900 dark:text-white">{lead.name}</div>
                           {lead.role && <div className="text-sm text-gray-600 dark:text-gray-300">{lead.role}</div>}
                         </div>
