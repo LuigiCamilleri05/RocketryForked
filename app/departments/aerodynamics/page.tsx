@@ -6,12 +6,12 @@ import { PortableText } from "@portabletext/react";
 import { client } from "../../../sanity/lib/client";
 
 export default async function Page() {
-  const type = 'stability';
+  const type = 'aerodynamics';
   const data: any = await client.fetch(`*[_type == $type][0]{title,introText,contentTitle,content}`, { type });
 
-  const title = data?.title || 'Stability';
+  const title = data?.title || 'Aerodynamics';
   const intro = data?.introText ||
-    'The Stability team ensures our rockets and payloads return safely. We design parachute systems, deployment mechanisms and tracking solutions.';
+    'The Aerodynamics team ensures our rockets and payloads return safely. We design parachute systems, deployment mechanisms and tracking solutions.';
 
   return (
     <div className="flex flex-col min-h-screen bg-white">
@@ -26,7 +26,7 @@ export default async function Page() {
 
           <section className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
             <div className="order-2 md:order-1 flex flex-col justify-center p-6 bg-white">
-              <TitleDepartment>{data?.contentTitle || 'Stability & Control'}</TitleDepartment>
+              <TitleDepartment>{data?.contentTitle || 'Aerodynamics & Control'}</TitleDepartment>
               <Section>
                 {data?.content ? (
                   <PortableText value={data.content} />

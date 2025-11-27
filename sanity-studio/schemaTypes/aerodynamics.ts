@@ -1,8 +1,8 @@
 import { defineType, defineField } from 'sanity'
 
-export const stability = defineType({
-  name: 'stability',
-  title: 'Stability',
+export const aerodynamics = defineType({
+  name: 'aerodynamics',
+  title: 'Aerodynamics',
   type: 'document',
   fields: [
     defineField({ name: 'title', title: 'Title', type: 'string' }),

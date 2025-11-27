@@ -16,7 +16,7 @@ import { propulsion } from './propulsion'
 import { recovery } from './recovery'
 import { safety } from './safety'
 import { structures } from './structures'
-import { stability } from './stability'
+import { aerodynamics } from './aerodynamics'
 import { execBoard3 } from './execBoard3'
 
 export const schema: { types: SchemaTypeDefinition[] } = {
@@ -39,6 +39,6 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     recovery,
     safety,
     structures,
-    stability,
+    aerodynamics,
   ],
 }
