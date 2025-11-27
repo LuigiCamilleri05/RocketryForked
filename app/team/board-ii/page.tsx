@@ -63,8 +63,7 @@ export default async function Page() {
               {data?.teamSectionTitle || "Executive Team"}
             </h2>
             <p className="text-xl text-gray-600 dark:text-gray-300 font-light">
-              {data?.teamSectionSubtitle ||
-                "Meet the amazing people driving our team forward."}
+              {data?.teamSectionSubtitle}
             </p>
           </div>
 
