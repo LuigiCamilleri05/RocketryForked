@@ -4,10 +4,11 @@ import Section from "components/Section";
 import TitleDepartment from "components/TitleDepartment";
 import { PortableText } from "@portabletext/react";
 import { client } from "../../../sanity/lib/client";
+import { urlFor } from "../../../sanity/lib/image";
 
 export default async function Page() {
   const type = 'propulsion';
-  const data: any = await client.fetch(`*[_type == $type][0]{title,introText,contentTitle,content}`, { type });
+  const data: any = await client.fetch(`*[_type == $type][0]{title,introText,contentTitle,content,hero}`, { type });
 
   const title = data?.title || 'Propulsion';
   const intro = data?.introText ||
@@ -44,7 +45,7 @@ export default async function Page() {
                 role="img"
                 aria-label="Propulsion sample"
                 className="w-full h-full bg-center bg-cover"
-                style={{ backgroundImage: `url('https://source.unsplash.com/random/1200x900?propulsion,rocket,engine')` }}
+                style={{ backgroundImage: `url('${data?.hero ? urlFor(data.hero).url() : "https://source.unsplash.com/random/1200x900?propulsion,rocket,engine"}')` }}
               />
             </div>
           </section>
