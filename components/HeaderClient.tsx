@@ -68,7 +68,7 @@ export default function HeaderClient({
                         <span className="cursor-pointer text-sm text-gray-800 dark:text-white px-4 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
                           {link.title}
                         </span>
-                        <ul className="dropdown absolute left-0 top-full w-48 bg-white dark:bg-gray-800 shadow-lg rounded-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity duration-200 z-10">
+                        <ul className="dropdown absolute left-0 top-full w-48 bg-white dark:bg-gray-800 shadow-lg rounded-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity duration-200 z-50">
                           {link.dropdown
                             .filter((item) => {
                               const finalItem = normalize(getFinalUrl(link.url, item.url));
