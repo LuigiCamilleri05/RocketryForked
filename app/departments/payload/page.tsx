@@ -40,14 +40,16 @@ export default async function Page() {
               </Section>
             </div>
 
-            <div className="order-1 md:order-2 w-full h-64 md:h-auto">
-              <div
-                role="img"
-                aria-label="Payload sample"
-                className="w-full h-full bg-center bg-contain bg-no-repeat"
-                style={{ backgroundImage: `url('${data?.hero ? urlFor(data.hero).url() : "https://source.unsplash.com/random/1200x900?payload,science,experiment"}')` }}
-              />
-            </div>
+            {data?.hero && (
+              <div className="order-1 md:order-2 w-full h-64 md:h-auto">
+                <div
+                  role="img"
+                  aria-label="Payload sample"
+                  className="w-full h-full bg-center bg-contain bg-no-repeat"
+                  style={{ backgroundImage: `url('${urlFor(data.hero).url()}')` }}
+                />
+              </div>
+            )}
           </section>
         </div>
       </main>
