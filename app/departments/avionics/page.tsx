@@ -41,11 +41,11 @@ export default async function Page() {
 							</Section>
 						</div>
 
-						<div className="order-1 md:order-2 w-full h-64 md:h-auto bg-gray-200">
+						<div className="order-1 md:order-2 w-full h-64 md:h-auto">
 							<div
 								role="img"
 								aria-label="Avionics sample"
-								className="w-full h-full bg-center bg-cover"
+								className="w-full h-full bg-center bg-contain bg-no-repeat"
 								style={{ backgroundImage: `url('${data?.hero ? urlFor(data.hero).url() : "https://source.unsplash.com/random/1200x900?avionics,electronics,rocket"}')` }}
 							/>
 						</div>
