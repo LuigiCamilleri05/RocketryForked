@@ -50,7 +50,7 @@ export default async function ProjectsPage() {
 
                   {/* Mobile: image between title and summary */}
                   {proj.image && (
-                    <div className="block md:hidden my-4 w-full rounded overflow-hidden">
+                    <div className="block md:hidden mb-10 w-full rounded overflow-hidden">
                       <Image
                         src={urlFor(proj.image).url()}
                         alt={proj.title || `Project ${idx + 1}`}
