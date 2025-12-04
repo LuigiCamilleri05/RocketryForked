@@ -21,9 +21,29 @@ export default function ExpandablePortableText({
   const [open, setOpen] = useState(false);
   const containerRef = React.useRef<HTMLDivElement | null>(null);
   const [measuredHeight, setMeasuredHeight] = useState<string | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
 
-  // measure the first paragraph's full height (including margins)
+  // detect small screens (mobile) — only enable collapse behaviour on mobile
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(max-width: 767px)");
+    const handler = () => setIsMobile(!!mq.matches);
+    handler();
+    if (mq.addEventListener) mq.addEventListener("change", handler);
+    else mq.addListener(handler as any);
+    return () => {
+      if (mq.removeEventListener) mq.removeEventListener("change", handler);
+      else mq.removeListener(handler as any);
+    };
+  }, []);
+
+  // measure the first paragraph's full height (including margins) — only on mobile
+  useEffect(() => {
+    if (!isMobile) {
+      setMeasuredHeight(null);
+      return;
+    }
+
     const measure = () => {
       const el = containerRef.current;
       if (!el) return setMeasuredHeight(null);
@@ -42,15 +62,19 @@ export default function ExpandablePortableText({
     // re-measure on resize
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
-  }, [value]);
+  }, [value, isMobile]);
 
   return (
     <div>
       <div
         ref={containerRef}
-        className="overflow-hidden transition-max-h duration-200"
-        style={{ maxHeight: open ? "2000px" : (measuredHeight || collapsedHeight) }}
-        aria-expanded={open}
+        className={isMobile ? "overflow-hidden transition-max-h duration-200" : undefined}
+        style={
+          isMobile
+            ? { maxHeight: open ? "2000px" : (measuredHeight || collapsedHeight) }
+            : undefined
+        }
+        aria-expanded={isMobile ? open : true}
       >
         <PortableText
           value={value}
@@ -62,18 +86,20 @@ export default function ExpandablePortableText({
         />
       </div>
 
-      <div className="mt-3 md:hidden text-center">
-        {teaser && <div className="text-sm text-gray-600 dark:text-gray-400 mb-2">{teaser}</div>}
-        <button
-          type="button"
-          onClick={() => setOpen((s) => !s)}
-          className="inline-block text-sm font-medium text-blue-600 hover:underline"
-          aria-controls="expandable-content"
-          aria-expanded={open}
-        >
-          {open ? readLessLabel : readMoreLabel}
-        </button>
-      </div>
+      {isMobile && (
+        <div className="mt-3 text-center">
+          {teaser && <div className="text-sm text-gray-600 dark:text-gray-400 mb-2">{teaser}</div>}
+          <button
+            type="button"
+            onClick={() => setOpen((s) => !s)}
+            className="inline-block text-sm font-medium text-blue-600 hover:underline"
+            aria-controls="expandable-content"
+            aria-expanded={open}
+          >
+            {open ? readLessLabel : readMoreLabel}
+          </button>
+        </div>
+      )}
     </div>
   );
 }
