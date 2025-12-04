@@ -5,8 +5,6 @@ import { socialSidebar } from './socialSidebar'
 import { homePage } from './homepage'
 import { execBoard1 } from './execBoard1'
 import { execBoard2 } from './execBoard2'
-import { project1 } from './project1'
-import { project2 } from './project2'
 import { contactPage } from './contactPage'
 import { partnersPage } from './partnersPage'
 import { avionics } from './avionics'
@@ -30,8 +28,6 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     execBoard2,
     execBoard3,
     projectsPage,
-    project1,
-    project2,
     contactPage,
     partnersPage,
     avionics,

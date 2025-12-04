@@ -1,6 +1,7 @@
 import Header from "components/Header";
 import Footer from "components/Footer";
 import Title from "components/Title";
+import ExpandablePortableText from "components/ExpandablePortableText";
 import Image from "next/image";
 import { PortableText } from "@portabletext/react";
 import { client } from "../../sanity/lib/client";
@@ -26,19 +27,13 @@ export default async function ProjectsPage() {
       <Header />
 
       <main className="flex-1">
-        <div className="max-w-6xl mx-auto px-4 py-12">
+        <div className="max-w-6xl mx-auto px-4 py-2 pb-12 md:pb-20">
           <Title>{data.title || "Projects"}</Title>
 
           {data.description && (
-            <div className="mx-auto max-w-3xl text-left prose prose-lg text-gray-700 dark:text-gray-300 mb-8">
-              <PortableText
+            <div className="mx-auto max-w-3xl text-left prose prose-lg text-gray-700 dark:text-gray-300 py-5 mb-8">
+              <ExpandablePortableText
                 value={data.description}
-                components={{
-                  block: {
-                    // add top margin for each paragraph block so new paragraphs have a blank line
-                    normal: ({ children }: any) => <p className="mt-4">{children}</p>,
-                  },
-                }}
               />
             </div>
           )}
@@ -51,14 +46,28 @@ export default async function ProjectsPage() {
               <article key={idx} className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                 {/* Text on the left */}
                 <div className="text-center pl-4 md:pl-6 lg:pl-8">
-                  <h3 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">{proj.title}</h3>
+                  <h3 className="text-2xl font-semibold text-gray-900 dark:text-white mb-8">{proj.title}</h3>
+
+                  {/* Mobile: image between title and summary */}
+                  {proj.image && (
+                    <div className="block md:hidden my-4 w-full rounded overflow-hidden">
+                      <Image
+                        src={urlFor(proj.image).url()}
+                        alt={proj.title || `Project ${idx + 1}`}
+                        width={1200}
+                        height={800}
+                        className="object-contain w-full h-56"
+                      />
+                    </div>
+                  )}
+
                   {proj.summary ? (
-                    <div className="text-gray-800 dark:text-gray-200">
+                    <div className="mx-auto max-w-3xl text-left text-gray-800 dark:text-gray-200">
                       <PortableText
                         value={proj.summary}
                         components={{
                           block: {
-                            normal: ({ children }: any) => <p className="mt-4">{children}</p>,
+                            normal: ({ children }: any) => <p className="mt-2">{children}</p>,
                           },
                         }}
                       />
@@ -71,7 +80,7 @@ export default async function ProjectsPage() {
                 {/* Image on the right */}
                 <div className="flex justify-center">
                   {proj.image ? (
-                    <div className="w-full md:w-4/5 lg:w-3/4 rounded overflow-hidden bg-gray-100">
+                    <div className="hidden md:block w-full md:w-4/5 lg:w-3/4 rounded overflow-hidden">
                       <Image
                         src={urlFor(proj.image).url()}
                         alt={proj.title || `Project ${idx + 1}`}
