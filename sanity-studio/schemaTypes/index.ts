@@ -18,6 +18,7 @@ import { safety } from './safety'
 import { structures } from './structures'
 import { aerodynamics } from './aerodynamics'
 import { execBoard3 } from './execBoard3'
+import { projectsPage } from './projectsPage'
 
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
@@ -28,6 +29,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     execBoard1,
     execBoard2,
     execBoard3,
+    projectsPage,
     project1,
     project2,
     contactPage,
