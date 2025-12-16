@@ -1,9 +1,24 @@
+import { Metadata } from "next";
 import Header from "components/Header";
 import Footer from "components/Footer";
 import Title from "components/Title";
 import Image from "next/image";
 import { client } from "../../sanity/lib/client";
 import { urlFor } from "../../sanity/lib/image";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const data = await client.fetch(`
+    *[_type == "partnersPage"][0]{
+      title, 
+      description
+    }
+  `);
+
+  return {
+    title: data?.title || "Partners",
+    description: data?.description || "We are proud to be supported by our amazing partners who make UM Rocketry's journey possible.",
+  };
+}
 
 export default async function PartnersPage() {
   // Fetch data from Sanity

@@ -1,3 +1,4 @@
+import { Metadata } from "next";
 import Header from "components/Header";
 import Footer from "components/Footer";
 import Section from "components/Section";
@@ -5,6 +6,16 @@ import TitleDepartment from "components/TitleDepartment";
 import { PortableText } from "@portabletext/react";
 import { client } from "../../../sanity/lib/client";
 import { urlFor } from "../../../sanity/lib/image";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const type = 'marketing';
+  const data: any = await client.fetch(`*[_type == $type][0]{title,introText}`, { type });
+
+  return {
+    title: data?.title || 'Marketing',
+    description: data?.introText || 'The Marketing team communicates our mission, recruits members and shares our achievements with the public. We handle social media, events and outreach.',
+  };
+}
 
 export default async function Page() {
   const type = 'marketing';

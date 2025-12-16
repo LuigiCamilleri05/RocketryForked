@@ -1,3 +1,4 @@
+import { Metadata } from "next";
 import Header from "components/Header";
 import Footer from "components/Footer";
 import Section from "components/Section";
@@ -5,6 +6,16 @@ import TitleDepartment from "components/TitleDepartment";
 import { PortableText } from "@portabletext/react";
 import { client } from "../../../sanity/lib/client";
 import { urlFor } from "../../../sanity/lib/image";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const type = 'safety';
+  const data: any = await client.fetch(`*[_type == $type][0]{title,introText}`, { type });
+
+  return {
+    title: data?.title || 'Safety',
+    description: data?.introText || 'The Safety team defines procedures and standards to keep people and hardware safe during build, testing and launches. Safety is integrated into every stage.',
+  };
+}
 
 export default async function Page() {
   const type = 'safety';

@@ -1,3 +1,4 @@
+import { Metadata } from "next";
 import Header from "components/Header";
 import Footer from "components/Footer";
 import Section from "components/Section";
@@ -5,6 +6,16 @@ import TitleDepartment from "components/TitleDepartment";
 import { PortableText } from "@portabletext/react";
 import { client } from "../../../sanity/lib/client";
 import { urlFor } from "../../../sanity/lib/image";
+
+export async function generateMetadata(): Promise<Metadata> {
+	const type = 'avionics';
+	const data: any = await client.fetch(`*[_type == $type][0]{title,introText}`, { type });
+
+	return {
+		title: data?.title || 'Avionics',
+		description: data?.introText || 'The Avionics team develops and integrates the electronics, flight computers and telemetry systems that make our rockets smart and controllable.',
+	};
+}
 
 export default async function Page() {
 	const type = 'avionics';

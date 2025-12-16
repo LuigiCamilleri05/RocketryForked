@@ -1,3 +1,4 @@
+import { Metadata } from "next";
 import Header from "components/Header";
 import Footer from "components/Footer";
 import Section from "components/Section";
@@ -5,6 +6,16 @@ import TitleDepartment from "components/TitleDepartment";
 import { PortableText } from "@portabletext/react";
 import { client } from "../../../sanity/lib/client";
 import { urlFor } from "../../../sanity/lib/image";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const type = 'recovery';
+  const data: any = await client.fetch(`*[_type == $type][0]{title,introText}`, { type });
+
+  return {
+    title: data?.title || 'Recovery',
+    description: data?.introText || 'The Recovery team ensures our rockets and payloads return safely. We design parachute systems, deployment mechanisms and tracking solutions.',
+  };
+}
 
 export default async function Page() {
   const type = 'recovery';

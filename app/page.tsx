@@ -1,3 +1,4 @@
+import { Metadata } from "next";
 import Header from "components/Header";
 import Footer from "components/Footer";
 import Image from "next/image";
@@ -6,6 +7,26 @@ import Title from "components/Title";
 import { PortableText } from "@portabletext/react";
 import { client } from "../sanity/lib/client";
 import { urlFor } from "../sanity/lib/image";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const data = await client.fetch(`
+    *[_type == "homePage"][0]{
+      title,
+      subtitle,
+      heroImage
+    }
+  `);
+
+  return {
+    title: data?.title || "Home",
+    description: data?.subtitle || "Malta's first and only student rocket team. Join us in designing, building, and launching high-powered rockets for aerospace competitions.",
+    openGraph: {
+      title: data?.title || "UM Rocketry",
+      description: data?.subtitle || "Malta's first and only student rocket team",
+      images: data?.heroImage ? [{ url: urlFor(data.heroImage).url() }] : [],
+    },
+  };
+}
 
 export default async function Page() {
   const data = await client.fetch(`
@@ -24,8 +45,36 @@ export default async function Page() {
   const header = await client.fetch(`*[_type == "header"][0]{ logo }`);
   const logoUrl = header?.logo ? urlFor(header.logo).url() : "/logo.png";
 
+  // Structured Data (JSON-LD) for SEO
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "UM Rocketry",
+    "alternateName": "University of Malta Rocketry Team",
+    "url": "https://yourdomain.com",
+    "logo": logoUrl,
+    "description": data?.subtitle || "Malta's first and only student rocket team",
+    "sameAs": [
+      // Add your social media URLs here when available
+      // "https://www.facebook.com/umrocketry",
+      // "https://www.instagram.com/umrocketry",
+      // "https://www.linkedin.com/company/umrocketry"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "General Inquiries",
+      "url": "https://yourdomain.com/contact"
+    }
+  };
+
   return (
     <div className="flex flex-col min-h-screen bg-white dark:bg-black">
+      {/* JSON-LD Structured Data */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+      
       <Splash logoUrl={logoUrl} />
       <Header />
 

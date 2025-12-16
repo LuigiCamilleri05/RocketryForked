@@ -1,3 +1,4 @@
+import { Metadata } from "next";
 import Header from "components/Header";
 import Footer from "components/Footer";
 import Title from "components/Title";
@@ -6,6 +7,19 @@ import Image from "next/image";
 import { PortableText } from "@portabletext/react";
 import { client } from "../../sanity/lib/client";
 import { urlFor } from "../../sanity/lib/image";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const data: any = await client.fetch(`
+    *[_type == "projectsPage"][0]{
+      title
+    }
+  `);
+
+  return {
+    title: data?.title || "Projects",
+    description: "Explore UM Rocketry's innovative projects, from high-powered rockets to experimental payloads. Discover our journey in aerospace engineering.",
+  };
+}
 
 export default async function ProjectsPage() {
   const data: any = await client.fetch(`

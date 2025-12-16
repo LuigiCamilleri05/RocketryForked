@@ -4,7 +4,6 @@
 const nextConfig = {
   images: {
     domains: ['cdn.sanity.io'],
-    unoptimized: true,
     /* config options here */
   }
 };

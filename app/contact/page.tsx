@@ -1,8 +1,23 @@
+import { Metadata } from "next";
 import Header from "components/Header";
 import { client } from "../../sanity/lib/client";
 import Footer from "components/Footer";
 import Title from "components/Title";
 import ContactForm from "components/ContactForm"; // client component
+
+export async function generateMetadata(): Promise<Metadata> {
+  const data = await client.fetch(`
+    *[_type == "contactPage"][0]{
+      title,
+      introText
+    }
+  `).catch(() => ({}));
+
+  return {
+    title: data?.title || "Contact Us",
+    description: data?.introText || "Get in touch with the UM Rocketry Team. We'd love to hear from you about collaborations, sponsorships, or general inquiries.",
+  };
+}
 
 export default async function Page() {
   const data = await client.fetch(`

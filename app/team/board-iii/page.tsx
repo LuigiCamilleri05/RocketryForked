@@ -1,3 +1,4 @@
+import { Metadata } from "next";
 import Header from "components/Header";
 import Section from "components/Section";
 import Footer from "components/Footer";
@@ -5,6 +6,20 @@ import Image from "next/image";
 import Title from "components/Title";
 import { client } from "../../../sanity/lib/client";
 import { urlFor } from "../../../sanity/lib/image";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const data = await client.fetch(`
+  *[_type == "execBoard3"][0]{
+    title,
+    description
+  }
+`);
+
+  return {
+    title: data?.title || "Executive Board III",
+    description: data?.description || "Meet the current leadership team driving UM Rocketry's mission forward.",
+  };
+}
 
 export default async function Page() {
   const data = await client.fetch(`
