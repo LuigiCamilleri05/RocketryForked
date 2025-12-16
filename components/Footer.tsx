@@ -17,7 +17,7 @@ const Footer = async () => {
     <footer className="bg-white border-t border-gray-100 dark:bg-black shadow-sm text-gray-400 py-6 dark:border-t dark:border-gray-800">
       <div className="container mx-auto px-4 flex flex-wrap justify-center sm:justify-between items-center text-sm">
         <p className="ml-4">
-          &copy; {currentYear} UM Rocketry. All rights reserved.{" "}
+          &copy; {currentYear} All rights reserved to UM Rocketry.{" "}
           Made by{" "}
           <a
             href="https://www.luigicamilleri.xyz"
