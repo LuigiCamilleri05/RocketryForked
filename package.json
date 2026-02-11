@@ -9,7 +9,7 @@
     "export": "next export",
     "lint": "next lint"
   },
-  "author": "",
+  "author": "Luigi Camilleri (https://github.com/LuigiCamilleri05)",
   "license": "ISC",
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
